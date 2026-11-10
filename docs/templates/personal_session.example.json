@@ -1,0 +1,45 @@
+{
+  "session_id": "2026-11-11_NO.03",
+  "setup_id": "labpulse-2026-11-11-A",
+  "eeg_file": "OpenBCI-RAW.txt",
+  "events_file": "event_log.csv",
+  "alignment_reviewed": false,
+  "channels": [
+    "EXG0",
+    "EXG1",
+    "EXG2",
+    "EXG3",
+    "EXG4",
+    "EXG5",
+    "EXG6",
+    "EXG7",
+    "EXG8",
+    "EXG9",
+    "EXG10",
+    "EXG11",
+    "EXG12",
+    "EXG13",
+    "EXG14",
+    "EXG15"
+  ],
+  "video_segments": [
+    {
+      "id": "seg1",
+      "marker": 7,
+      "video_file": "seg1.mp4",
+      "anchor_video_s": 2.5,
+      "duration_s": 420.0,
+      "note": "2.5s 是视频中拍手/纸牌出现的时间；先人工确认再改为 true"
+    },
+    {
+      "id": "seg2",
+      "marker": 4,
+      "video_file": "seg2.mp4",
+      "anchor_video_s": 2.3,
+      "duration_s": 3000.0,
+      "note": "第二段视频内拍手/纸牌出现的时间"
+    }
+  ],
+  "wiring_note": "记录电极帽/转接板照片与接线顺序；本场不改动",
+  "notes": "标记 7/4/6 只用于对齐；正常/异常标签只来自事件表"
+}

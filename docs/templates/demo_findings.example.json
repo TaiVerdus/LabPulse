@@ -1,0 +1,63 @@
+{
+  "session": "demo_session",
+  "created": "2026-11-05T15:00:00",
+  "video": {
+    "file": "demo_video.mp4",
+    "duration_s": 60.0,
+    "fps": 30.0,
+    "start_wallclock": "2026-11-05 14:00:00",
+    "note": "演示占位视频（ffmpeg testsrc 合成画面，无真实操作内容）；真实复盘中此处为实验录像"
+  },
+  "eeg": {
+    "file": "demo_eeg.txt",
+    "sfreq": 1000,
+    "status": "ok",
+    "channels_map": {"Fz": "EXG3", "FC1": "EXG4", "FC2": "EXG6", "Cz": "EXG5"},
+    "start_wallclock": "2026-11-05 14:00:00",
+    "note": "合成演示脑电：粉色噪声 + 在 20s/45s 注入 ErrP 样波形（Cz=EXG5 最显著）"
+  },
+  "requirements": "1. 0-15s：准备试剂，无操作失误。\n2. ~20s：应向试管 A 滴加试剂甲（演示中假设此处滴错了试管）。\n3. 15-40s：摇匀观察。\n4. ~45s：应记录读数（演示中假设此处漏记）。\n5. 40-60s：收尾清洁。",
+  "suspects": [
+    {
+      "id": 1,
+      "t_start_s": 19.5,
+      "t_end_s": 20.5,
+      "action": "疑似将试剂甲滴入了试管 B（应为试管 A）",
+      "visual_evidence": "【演示占位文本】滴管尖端位于右侧试管（B）上方，试剂落入 B；按步骤 2 应滴入左侧试管 A。",
+      "eeg_score": 0.076,
+      "eeg_percentile": 66.0,
+      "eeg_verdict": "脑电未见典型 ErrP（合成数据上分数被压缩；高于全段 66% 时间点，排序方向正确）",
+      "suggestion": "回看 19-21s 确认滴管指向；核对试管 A/B 标识与试剂甲余量。"
+    },
+    {
+      "id": 2,
+      "t_start_s": 44.5,
+      "t_end_s": 45.5,
+      "action": "疑似漏记读数（步骤 4 要求记录）",
+      "visual_evidence": "【演示占位文本】45s 前后操作者视线离开记录本，未见书写动作；读数页对应行为空白。",
+      "eeg_score": 0.134,
+      "eeg_percentile": 83.5,
+      "eeg_verdict": "脑电未见典型 ErrP（但高于全段 83.5% 时间点，为全段最高分之一，建议人工复核）",
+      "suggestion": "回看 43-47s 确认是否有记录动作；检查记录表该时段是否缺项。"
+    },
+    {
+      "id": 3,
+      "t_start_s": 29.5,
+      "t_end_s": 30.5,
+      "action": "摇匀动作疑似不规范（演示对照项：实际无错误）",
+      "visual_evidence": "【演示占位文本】此条为对照示例：画面看似可疑但脑电无反应，展示「脑电未见典型 ErrP」的报告样式。",
+      "eeg_score": 0.009,
+      "eeg_percentile": 4.1,
+      "eeg_verdict": "脑电未见典型 ErrP",
+      "suggestion": "低优先级；可按需回看。"
+    }
+  ],
+  "scan_peaks": [],
+  "model_info": "ErrP-HRI s02_cursor 公开数据训练的 LDA 通用模型（Fz/FC1/FC2/Cz）；合成噪声上绝对分数偏低属已知跨分布现象",
+  "align_info": "演示数据：视频与脑电同一起始墙钟 2026-11-05 14:00:00，偏移 0s",
+  "limitations": [
+    "演示视频为合成画面，「画面依据」为占位文本，仅展示报告格式。",
+    "合成脑电与真实脑电分布不同，分类器绝对分数被压缩；相对排序（注入时刻 66-83.5% vs 背景 4-17%）验证管线有效。",
+    "真实数据上模型分数需被试内校准；疑似出错一律以人工回看视频为准。"
+  ]
+}

@@ -25,3 +25,17 @@ local_runs/
 *.bdf
 *.edf
 *.mp4
+
+# LabPulse 复盘运行产物与本地数据
+outputs/
+sessions/
+uploads/
+data/external/
+vendor/
+.deepworks/
+.opencode/deepworks.json
+.opencode/deepworks/
+.opencode/agents/
+*.pkl
+OpenBCI-RAW-*.txt
+BrainFlow-RAW*.csv
