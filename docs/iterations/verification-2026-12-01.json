@@ -1,0 +1,64 @@
+{
+  "date": "2026-12-01",
+  "scope": "本次归档验证；不代表真实 ErrP 模型效果验证",
+  "checks": {
+    "python_syntax": {
+      "passed": true,
+      "files": 12
+    },
+    "javascript_syntax": {
+      "passed": true,
+      "files": 15
+    },
+    "source_copy_integrity": {
+      "passed": true,
+      "files": 47
+    },
+    "skill_copies_match": {
+      "passed": true
+    },
+    "archive_json": {
+      "passed": true,
+      "files": 30
+    },
+    "record_workbooks": {
+      "passed": true,
+      "files": 2
+    },
+    "raw_data_and_machine_config_isolated": {
+      "passed": true
+    },
+    "credential_scan": {
+      "passed": true,
+      "matches": 0,
+      "note": "高置信规则扫描及本机配置排除；不输出任何凭据值"
+    },
+    "browser_integration": {
+      "passed": true,
+      "browser": "Microsoft Edge (headless)",
+      "test_data": "independent synthetic review fixtures",
+      "scenarios": [
+        "复盘记录正常加载",
+        "键盘展开和收起分享、删除按钮正常",
+        "鼠标向左拖动展开正常",
+        "分享窗口、结果下载、ZIP 下载正常",
+        "取消删除保留记录",
+        "确认删除移除指定测试记录",
+        "触屏左滑展开正常"
+      ],
+      "page_errors": []
+    },
+    "powershell_syntax": {
+      "passed": true,
+      "files": [
+        "check-env.ps1",
+        "start-labpulse.ps1"
+      ],
+      "parse_errors": 0
+    },
+    "frozen_course_materials": {
+      "passed": true,
+      "note": "本次未修改 deliverables/，保留既有 Git 历史"
+    }
+  }
+}

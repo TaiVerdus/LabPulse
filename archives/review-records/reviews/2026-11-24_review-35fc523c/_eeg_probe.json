@@ -1,0 +1,37 @@
+{
+  "ok": true,
+  "path": "<LABPULSE_ROOT>\\incoming\\ced58b62-8adc-4634-9610-4541a77a18cd.csv",
+  "format": "tsv-headerless",
+  "note": "内置 eeg_probe 把首行当表头，无法解析该无表头 TSV；以下为按列统计后的人工核对结果。",
+  "rows": 214537,
+  "columns": 32,
+  "n_channels": 16,
+  "channel_columns": "0 基索引 1–16 为 16 路信号；索引 4 全程常数 -187500，视为无效通道",
+  "empty_columns": "索引 17–19、21–29 全为 0；索引 20 恒为 192",
+  "marker_column_index": 31,
+  "timestamp_column_index": 30,
+  "sfreq_hz": 996.3,
+  "duration_s": 215.338,
+  "start_wallclock": "2026-11-13 22:14:55.848 (UTC+8)",
+  "end_wallclock": "2026-11-13 22:18:31.186 (UTC+8)",
+  "markers": [
+    {
+      "row": 17817,
+      "value": 1,
+      "eeg_time_s": 17.87,
+      "wallclock": "2026-11-13 22:15:13.718"
+    },
+    {
+      "row": 192857,
+      "value": 2,
+      "eeg_time_s": 193.572,
+      "wallclock": "2026-11-13 22:18:09.420"
+    }
+  ],
+  "alignment": {
+    "method": "file_timestamp",
+    "offset_s": 13.15,
+    "video_creation_time_utc": "2026-11-13T14:15:09Z",
+    "note": "以录像创建时间 22:15:09 作为录像 0 点；脑电末样本 22:18:31.19 比录像结束 22:18:30.60 晚 0.59 s，内部自洽。两个 Marker 未在画面中找到可确认的共同事件，偏移为推定值（±0.5–1 s）。"
+  }
+}

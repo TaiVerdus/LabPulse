@@ -1,0 +1,589 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LabPulse · 实验操作复盘</title>
+<link rel="stylesheet" href="/styles.css?v=20261123">
+<link rel="stylesheet" href="/workspace-dock.css?v=20261128-home-dock">
+<link rel="stylesheet" href="/fold-text.css">
+<link rel="icon" type="image/png" href="/labpulse-icon.png">
+</head>
+<body data-page="home">
+<canvas id="pageParticles" class="page-particles" aria-hidden="true"></canvas>
+
+<header class="topbar">
+  <div class="brand" id="siteBrand">
+    <span class="brand-mark" aria-hidden="true">
+      <span class="brand-mark__paint" id="brandMarkPaint"></span>
+      <svg class="brand-mark__svg" viewBox="0 0 48 48" width="42" height="42" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <linearGradient id="lpFrame" x1="4" y1="2" x2="44" y2="46" gradientUnits="userSpaceOnUse">
+            <stop stop-color="#ffffff"/>
+            <stop offset="0.38" stop-color="#d1d3d9"/>
+          <stop offset="0.59" stop-color="#424550"/>
+          <stop offset="0.76" stop-color="#ffffff"/>
+          <stop offset="1" stop-color="#a6a9b2"/>
+          </linearGradient>
+          <linearGradient id="lpWave" x1="12" y1="13" x2="38" y2="30" gradientUnits="userSpaceOnUse">
+            <stop stop-color="#ffffff"/>
+            <stop offset="0.48" stop-color="#626570"/>
+          <stop offset="0.69" stop-color="#f6f6fb"/>
+          <stop offset="1" stop-color="#bbbdc6"/>
+          </linearGradient>
+        </defs>
+        <rect x="2.5" y="2.5" width="43" height="43" rx="11" stroke="url(#lpFrame)" stroke-width="3.1"/>
+        <rect x="7.4" y="7.4" width="33.2" height="33.2" rx="7.6" stroke="url(#lpFrame)" stroke-width="1.5" opacity="0.8"/>
+        <path d="M28 2.5h5a11 11 0 0 1 11 11v4" stroke="url(#lpWave)" stroke-width="3.1" stroke-linecap="round"/>
+        <path d="M0.8 25.5h9.7M37.5 25.5h9.7" stroke="url(#lpWave)" stroke-width="1.5" stroke-linecap="round"/>
+        <path d="M10.5 25.5H15L18 19.5L21 33L25 21L29 28.5L32 23.5L34.5 25.5H37.5" stroke="url(#lpWave)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+        <g fill="#e9eaf1">
+          <circle cx="16" cy="12.8" r="1.9"/>
+          <circle cx="24" cy="12.8" r="1.9"/>
+          <circle cx="32" cy="12.8" r="1.9"/>
+        </g>
+      </svg>
+    </span>
+    <div class="brand-copy">
+      <h1 class="brand-wordmark" id="brandWordmark" aria-label="LabPulse">LabPulse</h1>
+    </div>
+  </div>
+
+  <div class="top-actions">
+    <div class="session-box">
+      <span class="session-label">复盘结果</span>
+      <select id="sessionSelect" aria-label="选择复盘结果">
+        <option value="">尚无复盘结果</option>
+      </select>
+      <button id="reloadBtn" class="icon-btn" title="重新扫描复盘结果" aria-label="重新扫描">
+        <svg viewBox="0 0 24 24" width="16" height="16"><path d="M20 11a8 8 0 1 0-2.3 6.6M20 5v6h-6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </button>
+    </div>
+    <img class="workspace-avatar" id="workspaceAvatar" src="/avatar-llama-front.webp"
+      alt="Llama avatar" lang="en" width="48" height="48" decoding="async">
+  </div>
+</header>
+
+<div class="statusbar" id="statusbar" hidden>
+  <span class="dot pending" id="statusDot"></span>
+  <span id="statusText">正在检查复盘结果…</span>
+  <span class="status-spacer"></span>
+  <span class="status-hint" id="statusHint"></span>
+</div>
+
+<main class="workspace-shell">
+  <section class="workspace-view home-view" data-view="home" aria-labelledby="brandWordmark" lang="en">
+    <div class="home-intro">
+      <div id="homeBrand"></div>
+      <div class="home-actions">
+        <div class="home-character-choice">
+          <span id="homeCharacterLabel">Choose your character:</span>
+          <div class="avatar-switch" role="group" aria-labelledby="homeCharacterLabel" data-preference-key="labpulse.homeAvatar">
+            <span class="avatar-switch__glide" aria-hidden="true"></span>
+            <button type="button" class="avatar-switch__item" aria-pressed="true" data-avatar="llama" data-avatar-src="/home-llama-fabric-eeg.webp" data-profile-src="/avatar-llama-front.webp">Llama</button>
+            <button type="button" class="avatar-switch__item" aria-pressed="false" data-avatar="rabbit" data-avatar-src="/home-rabbit-fabric-eeg.webp" data-profile-src="/avatar-rabbit-front.webp">Rabbit</button>
+            <button type="button" class="avatar-switch__item" aria-pressed="false" data-avatar="lion" data-avatar-src="/home-lion-fabric-eeg.webp" data-profile-src="/avatar-lion-front.webp">Lion</button>
+          </div>
+        </div>
+        <button type="button" class="home-cta home-cta--primary" id="homeStart">
+          <svg class="home-cta__icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+            <path d="M7.5 16.5 16.5 7.5M9.5 7.5h7v7" />
+          </svg>
+          <span>Start</span>
+        </button>
+      </div>
+    </div>
+    <figure class="home-portrait" id="homePortraitStage">
+      <div class="home-lanyard" id="homeLanyard" aria-hidden="true"></div>
+      <img class="home-portrait__layer is-active" id="homePortraitA" src="/home-llama-fabric-eeg.webp"
+        alt="Llama wearing a gray fabric EEG headband with a blue status light" width="1185" height="1327" fetchpriority="high">
+      <img class="home-portrait__layer" id="homePortraitB" alt="" aria-hidden="true"
+        width="1185" height="1327" decoding="async">
+    </figure>
+    <script>
+      (() => {
+        const switcher = document.querySelector('.avatar-switch');
+        let preferred;
+        try {
+          preferred = localStorage.getItem(switcher.dataset.preferenceKey);
+        } catch {
+          return;
+        }
+
+        const tabs = Array.from(switcher.querySelectorAll('[data-avatar]'));
+        const chosen = tabs.find((tab) => tab.dataset.avatar === preferred);
+        if (!chosen || chosen.getAttribute('aria-pressed') === 'true') return;
+
+        const portrait = document.getElementById('homePortraitA');
+        portrait.src = chosen.dataset.avatarSrc;
+        portrait.alt = chosen.textContent.trim() + ' wearing a gray fabric EEG headband with a blue status light';
+        const profile = document.getElementById('workspaceAvatar');
+        profile.src = chosen.dataset.profileSrc;
+        profile.alt = chosen.textContent.trim() + ' avatar';
+        tabs.forEach((tab) => tab.setAttribute('aria-pressed', String(tab === chosen)));
+      })();
+    </script>
+  </section>
+
+  <section class="workspace-view materials-view" data-view="materials" aria-labelledby="materialsHeading" hidden>
+    <header class="workspace-heading">
+      <h2 id="materialsHeading">素材</h2>
+      <p>准备录像和操作规程，可附上同次实验的脑电文件。</p>
+    </header>
+
+    <section class="panel workspace-card materials-media" aria-labelledby="materialsNewHeading">
+      <h3 id="materialsNewHeading">新建复盘</h3>
+      <div class="materials-preparation">
+        <div class="materials-grid materials-source-list">
+          <div class="dw-field materials-source">
+            <div class="materials-field-heading">
+            <label for="dwVideoFile">实验录像</label>
+            <span class="materials-field-tag is-required">必需</span>
+          </div>
+          <p class="materials-formats">MP4、MOV、WebM</p>
+            <div class="file-picker">
+              <input id="dwVideoFile" class="file-picker__input" type="file" accept=".mp4,.mov,.webm" tabindex="-1">
+              <input id="dwVideoDir" class="file-picker__input" type="file" webkitdirectory directory multiple tabindex="-1" aria-hidden="true">
+              <button type="button" class="btn tiny" data-pick-for="dwVideoFile" aria-label="选择实验录像文件">选择文件</button>
+              <button type="button" class="btn tiny" data-pick-for="dwVideoDir" aria-label="选择实验录像文件夹">选择文件夹</button>
+              <span class="file-picker__name is-empty" data-name-for="video">未选择任何文件</span>
+            </div>
+            <p class="dw-hint" id="dwVideoStatus" aria-live="polite"></p>
+          </div>
+          <div class="dw-field materials-source">
+            <div class="materials-field-heading">
+            <label for="dwEegFile">同次脑电</label>
+            <span class="materials-field-tag">可选</span>
+          </div>
+          <p class="materials-formats">EDF、BDF、CSV、TSV、TXT</p>
+            <div class="file-picker">
+              <input id="dwEegFile" class="file-picker__input" type="file" accept=".txt,.csv,.tsv,.edf,.bdf" tabindex="-1">
+              <input id="dwEegDir" class="file-picker__input" type="file" webkitdirectory directory multiple tabindex="-1" aria-hidden="true">
+              <button type="button" class="btn tiny" data-pick-for="dwEegFile" aria-label="选择脑电文件">选择文件</button>
+              <button type="button" class="btn tiny" data-pick-for="dwEegDir" aria-label="选择脑电文件夹">选择文件夹</button>
+              <span class="file-picker__name is-empty" data-name-for="eeg">未选择任何文件</span>
+            </div>
+            <p class="dw-hint" id="dwEegStatus" aria-live="polite"></p>
+            <p class="materials-marker-hint">对齐依据是脑电和录像中能确认的同一事件，例如带 Marker 的同步提示音。</p>
+          </div>
+        </div>
+        <section class="materials-protocol" aria-labelledby="materialsProtocolHeading">
+          <div class="materials-protocol__header">
+            <h4 id="materialsProtocolHeading">实验操作规程</h4>
+            <p>已有规程可在 DeepWorks 会话中用 <code>@</code> 引用。新规程可从模板起草，定稿后导入本地知识库。</p>
+          </div>
+          <details class="materials-local protocol-draft">
+            <summary><span class="materials-local__label">填写模板，生成标准化规程</span></summary>
+            <form class="materials-local__content" id="protocolDraftForm">
+              <div class="dw-field">
+                <label for="protocolDraftName">实验名称</label>
+                <input id="protocolDraftName" name="experiment" type="text" maxlength="120" required placeholder="例如：样品管编号与归位">
+              </div>
+              <div class="dw-field">
+                <label for="protocolDraftSteps">已有步骤与要求</label>
+                <textarea id="protocolDraftSteps" name="steps" rows="4" maxlength="8000" required placeholder="按顺序写下已知操作，也可以粘贴实验笔记。"></textarea>
+              </div>
+              <div class="dw-field">
+                <label for="protocolDraftChecks">重点核对项（可选）</label>
+                <textarea id="protocolDraftChecks" name="checks" rows="2" maxlength="4000" placeholder="例如：镜头里应能看清样品管编号"></textarea>
+              </div>
+              <div class="protocol-draft__actions">
+                <button type="submit" class="btn">生成并复制提示词</button>
+                <p class="dw-hint" id="protocolDraftFeedback" role="status"></p>
+              </div>
+              <div class="dw-field" id="protocolDraftOutput" hidden>
+                <label for="protocolDraftPreview">生成规程的提示词</label>
+                <textarea id="protocolDraftPreview" rows="7" readonly></textarea>
+                <p class="dw-hint">在 DeepWorks 回答追问并确认定稿。将规程保存为 <code>.md</code>，然后添加到本地知识库。</p>
+                <div class="protocol-draft__actions">
+                  <a class="btn tiny ghost" id="protocolDraftGuideLink" href="#deepworks">查看知识库创建步骤</a>
+                </div>
+              </div>
+            </form>
+          </details>
+        </section>
+      </div>
+
+      <div class="materials-actions">
+        <a class="btn materials-next" href="#deepworks">前往 DeepWorks <span aria-hidden="true">→</span></a>
+      </div>
+    </section>
+
+    <details class="materials-local" id="materialsExisting">
+      <summary>
+        <span class="materials-local__label">打开已有复盘</span>
+        <span class="materials-local__hint">导入旧结果，或为当前复盘补选文件。</span>
+      </summary>
+      <div class="materials-local__content">
+        <div class="dw-field">
+          <label for="findingsImport">结果文件（findings.json）</label>
+          <div class="file-picker">
+            <input type="file" id="findingsImport" class="file-picker__input" accept=".json,application/json" tabindex="-1">
+            <button type="button" class="btn tiny" data-pick-for="findingsImport">选择文件</button>
+            <span class="file-picker__name is-empty" data-name-for="findings">未选择文件</span>
+          </div>
+        </div>
+        <div class="materials-local__attachments">
+          <h4>为当前复盘补选文件</h4>
+          <div class="materials-grid">
+            <div class="dw-field">
+              <label for="videoFile">补选录像</label>
+              <div class="file-picker">
+                <input type="file" id="videoFile" class="file-picker__input" accept="video/*" tabindex="-1">
+                <input type="file" id="videoDir" class="file-picker__input" webkitdirectory directory multiple tabindex="-1" aria-hidden="true">
+                <button type="button" class="btn tiny" data-pick-for="videoFile">选择文件</button>
+                <button type="button" class="btn tiny" data-pick-for="videoDir">选择文件夹</button>
+                <span class="file-picker__name is-empty" data-name-for="videoLocal">未选择文件</span>
+              </div>
+            </div>
+            <div class="dw-field">
+              <label for="eegFile">补选脑电</label>
+              <div class="file-picker">
+                <input type="file" id="eegFile" class="file-picker__input" accept=".edf,.bdf,.csv,.tsv,.txt" tabindex="-1">
+                <input type="file" id="eegDir" class="file-picker__input" webkitdirectory directory multiple tabindex="-1" aria-hidden="true">
+                <button type="button" class="btn tiny" data-pick-for="eegFile">选择文件</button>
+                <button type="button" class="btn tiny" data-pick-for="eegDir">选择文件夹</button>
+                <span class="file-picker__name is-empty" data-name-for="eegLocal">未选择文件</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </details>
+  </section>
+
+  <section class="workspace-view deepworks-workspace" data-view="deepworks" id="dwDock" aria-labelledby="deepworksHeading" hidden>
+    <header class="workspace-heading">
+      <h2 id="deepworksHeading">DeepWorks</h2>
+      <p>复制提示词后，在 DeepWorks 用 <code>@</code> 选择对应知识库，用 <code>/</code> 选择 <code>labpulse-review</code>。</p>
+    </header>
+    <details class="panel dw-kb-guide" id="dwKnowledgeGuide">
+      <summary>在 DeepWorks 创建本地知识库</summary>
+      <ol class="dw-kb-steps">
+        <li>
+          <strong>建立项目</strong>
+          <p>在 DeepWorks 左侧打开「知识中心」，进入「本地知识库」。已有项目可以直接打开。首次使用时点「新建项目」，填写名称并选择父目录，保留默认主题域。</p>
+        </li>
+        <li>
+          <strong>导入规程</strong>
+          <p>进入项目的「原始资料」，点「导入」，选择已经确认的实验操作规程。</p>
+        </li>
+        <li>
+          <strong>构建并启用</strong>
+          <p>选中规程，点「构建知识库」。在任务队列确认完成，再到知识工作区总览确认项目已启用。</p>
+        </li>
+        <li>
+          <strong>在会话中引用</strong>
+          <p>复制本页的复盘提示词。在 DeepWorks 会话中输入 <code>@</code>，选择「本地知识库」并勾选刚建立的项目，再用 <code>/</code> 选择 <code>labpulse-review</code>。</p>
+        </li>
+      </ol>
+      <div class="dw-kb-footer">
+        <p>用模板生成的 Markdown 规程也可以在第 2 步导入。</p>
+        <a href="https://deepworks.cn/deepworks-docs/zh-CN/manuals/knowledge/local/" target="_blank" rel="noopener noreferrer">DeepWorks 官方图文说明</a>
+      </div>
+    </details>
+    <div class="panel dw-dock-body">
+      <section class="dw-setup" aria-labelledby="dwSetupHeading">
+        <h3 id="dwSetupHeading">复盘设置</h3>
+        <div class="dw-field">
+          <label for="dwProtocol">知识库规程</label>
+          <input id="dwProtocol" type="text" placeholder="填写规程名称和版本">
+        </div>
+        <div class="dw-field">
+          <label for="dwSessionId">本次编号</label>
+          <input id="dwSessionId" type="text" spellcheck="false">
+        </div>
+        <div class="dw-field">
+          <label for="dwExtra">补充要求 <span class="dw-optional">（可选）</span></label>
+          <textarea id="dwExtra" rows="3" placeholder="例如：重点核对 S5 的取样位与 500 μL 用量"></textarea>
+        </div>
+      </section>
+
+      <section class="dw-output" aria-labelledby="dwPreviewHeading">
+        <div class="dw-preview-head">
+          <h3 id="dwPreviewHeading">提示词预览</h3>
+          <button class="btn tiny ghost" id="dwPromptReset" type="button" hidden>恢复模板</button>
+        </div>
+        <textarea class="dw-preview" id="dwPreview" rows="12" spellcheck="false" aria-labelledby="dwPreviewHeading"></textarea>
+        <div class="dw-actions">
+          <button class="btn dw-copy" id="dwCopyBtn" type="button">复制提示词</button>
+        </div>
+      </section>
+
+      <div class="dw-monitor">
+        <div>
+          <h3>复盘进度</h3>
+          <p class="dw-status" id="dwStatus" role="status" aria-live="polite">请先到「素材」导入实验录像。</p>
+          <dl class="dw-media-status" aria-live="polite">
+            <div><dt>实验录像</dt><dd id="dwCurrentVideo">未上传</dd></div>
+            <div><dt>同次脑电</dt><dd id="dwCurrentEeg">未上传（可选）</dd></div>
+          </dl>
+        </div>
+        <div class="dw-actions">
+          <button class="btn ghost" id="dwRefreshBtn" type="button">刷新进度</button>
+          <a id="dwReportLink" class="btn ghost" hidden>下载本次报告</a>
+          <button class="btn" id="dwLoadBtn" type="button" hidden>载入结果并核验</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="workspace-view workspace-verify" data-view="verify" aria-labelledby="verifyHeading" hidden>
+    <header class="workspace-heading verify-heading">
+      <div>
+        <h2 id="verifyHeading">核验</h2>
+        <p>回看疑点片段，对照画面与规程，再选择人工核验结论。</p>
+      </div>
+      <details class="review-export" id="reviewExport" hidden>
+        <summary class="btn">导出复盘</summary>
+        <div class="review-export__options">
+          <button class="btn ghost" id="exportFindingsBtn" type="button">复盘结果 <small>findings.json</small></button>
+          <a class="btn ghost" id="exportReportLink" download hidden>核查报告 <small>report.md</small></a>
+        </div>
+      </details>
+    </header>
+    <div class="layout" id="verifyWorkspace">
+      <article class="panel findings-panel">
+        <div class="panel-head">
+          <div class="panel-title">
+            <h3>疑点核验</h3>
+            <span class="panel-sub" id="findingsMeta">等待复盘结果</span>
+          </div>
+          <button class="btn ghost" id="expandStackBtn" type="button" aria-pressed="false" title="全屏观察疑点（Esc 退出）">
+            <svg class="icon-expand" viewBox="0 0 24 24" width="15" height="15"><path d="M9 4H4v5M15 4h5v5M9 20H4v-5M15 20h5v-5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            <svg class="icon-collapse" viewBox="0 0 24 24" width="15" height="15"><path d="M4 9h5V4M20 9h-5V4M4 15h5v5M20 15h-5v5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            <span class="label-expand">全屏</span>
+            <span class="label-collapse">收起</span>
+          </button>
+        </div>
+
+        <div class="finding-stack" id="findingsList"></div>
+
+        <div class="onboarding" id="onboarding">
+          <div class="onboarding-head">
+            <h4>还没有复盘结果</h4>
+            <p>有实验录像时，可以到素材页导入后生成复盘。已有结果也可以在素材页打开。</p>
+          </div>
+          <div class="verify-empty-actions">
+            <a class="btn" href="#materials">前往素材</a>
+            <a class="btn ghost" id="verifyTemplateLink" href="/api/template" download>下载规程模板</a>
+            <button class="btn ghost" id="verifyRescanBtn" type="button" hidden>重新扫描复盘结果</button>
+          </div>
+        </div>
+      </article>
+
+      <article class="panel video-panel">
+        <div class="panel-head">
+          <div class="panel-title">
+            <h3>完整实验录像</h3>
+            <span class="panel-sub" id="videoMeta">未导入</span>
+          </div>
+          <span class="pill" id="videoStatePill">待导入</span>
+        </div>
+
+        <div class="video-stage" id="videoStage">
+          <video id="video" controls playsinline preload="metadata" poster="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7"></video>
+          <div class="drop-hint" id="dropHint">
+            <div class="drop-icon">
+              <svg viewBox="0 0 24 24" width="32" height="32"><path d="M4 6a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6Z M10 9.5v5l4.5-2.5L10 9.5Z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg>
+            </div>
+            <p class="drop-title">把实验录像拖到这里</p>
+            <p class="drop-sub">支持 mp4 / webm / mov；也可以到「素材」导入</p>
+          </div>
+        </div>
+
+        <div class="panel-foot">
+          <a class="btn" href="#materials" data-open-existing>补选录像</a>
+          <span class="file-name" id="videoName">未导入</span>
+          <span class="timecode" id="videoTime">00:00.0</span>
+        </div>
+
+        <div class="inline-note hidden" id="videoNote"></div>
+      </article>
+
+      <article class="panel workspace-protocol" id="verifyProtocol">
+        <h3>实验操作规程</h3>
+        <div id="verifyProtocolBody">选择复盘后可查看相关规程步骤。</div>
+      </article>
+
+      <article class="panel eeg-panel">
+        <div class="panel-head">
+          <div class="panel-title">
+            <h3>脑电波形 <span class="optional-tag">可选</span></h3>
+            <span class="panel-sub" id="eegMeta">同次实验、已对齐时可用</span>
+          </div>
+          <span class="pill" id="eegStatePill">未提供</span>
+        </div>
+
+        <div class="eeg-body">
+          <div class="eeg-toolbar">
+            <div class="channel-chips" id="channelChips"></div>
+            <div class="eeg-tools-right">
+              <span class="eeg-window-label" id="eegWindowLabel">窗口：—</span>
+              <a class="btn tiny ghost" href="#materials" data-open-existing>补选脑电</a>
+            </div>
+          </div>
+          <div class="eeg-canvas-wrap">
+            <canvas id="eegCanvas"></canvas>
+            <div class="eeg-empty" id="eegEmpty">
+              <p class="eeg-empty-title" aria-hidden="true"><b class="eeg-empty-404"><labpulse-fuzzy-text><span>404</span></labpulse-fuzzy-text></b><i>not found</i></p>
+              <p class="eeg-empty-sub">未提供脑电。补选同次实验的脑电文件，并提供与录像对应的时间标记。</p>
+            </div>
+          </div>
+          <div class="eeg-notice hidden" id="eegNotice"></div>
+        </div>
+      </article>
+
+    </div>
+  </section>
+
+  <section class="workspace-view review-library-view" data-view="library" aria-labelledby="libraryHeading" hidden>
+    <header class="workspace-heading">
+      <div>
+        <h2 id="libraryHeading">复盘库</h2>
+        <p>点击记录继续核验，向左滑动可分享或删除。</p>
+      </div>
+      <div class="review-library__filters" role="group" aria-label="按核验进度筛选">
+        <button class="btn ghost" type="button" data-review-filter="all" aria-pressed="true">全部</button>
+        <button class="btn ghost" type="button" data-review-filter="pending" aria-pressed="false">待核验</button>
+      </div>
+    </header>
+    <div id="reviewLibrary" class="panel"></div>
+    <dialog class="review-share" id="reviewShare" aria-labelledby="reviewShareTitle" aria-describedby="reviewShareName">
+      <div class="review-share__header">
+        <div>
+          <h3 id="reviewShareTitle">分享复盘</h3>
+          <p class="review-share__name" id="reviewShareName"></p>
+        </div>
+        <form method="dialog">
+          <button class="btn ghost" type="submit" autofocus>关闭</button>
+        </form>
+      </div>
+      <div class="review-share__options">
+        <button class="btn" id="shareBundleBtn" type="button" disabled>下载分享包 <small>ZIP</small></button>
+        <button class="btn ghost" id="shareFindingsBtn" type="button" disabled>下载复盘结果 <small>findings.json</small></button>
+        <a class="btn ghost" id="shareReportLink" download hidden>下载核查报告 <small>report.md</small></a>
+      </div>
+      <p class="review-share__status" id="reviewShareStatus" role="status"></p>
+    </dialog>
+  </section>
+</main>
+
+<nav class="workspace-dock" aria-label="工作区导航">
+  <a class="workspace-dock__item" href="#home" data-dock-target="home" aria-label="首页" title="首页" aria-current="page">
+    <svg class="dock-icon" viewBox="0 0 24 24" width="26" height="26" aria-hidden="true" focusable="false"><g fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="4.5" width="17" height="15" rx="3"/><path d="M3.5 8.5h17"/><path class="dock-icon-detail" d="M6.5 14h2.7l1.6-2.7 2.3 5 1.6-2.3h2.8"/></g></svg>
+  </a>
+  <a class="workspace-dock__item" href="#materials" data-dock-target="materials" aria-label="素材" title="素材">
+    <svg class="dock-icon" viewBox="0 0 24 24" width="26" height="26" aria-hidden="true" focusable="false"><g fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round"><path d="M4.1 12.8 5.5 18a1.75 1.75 0 0 0 1.7 1.3h9.6a1.75 1.75 0 0 0 1.7-1.3l1.4-5.2H15l-1.2 2h-3.6l-1.2-2z"/><path class="dock-icon-detail" d="M12 4.5v7m-2.7-2.8 2.7 2.8 2.7-2.8"/></g></svg>
+  </a>
+  <a class="workspace-dock__item" href="#deepworks" data-dock-target="deepworks" aria-label="DeepWorks" title="DeepWorks" id="dwDockBtn">
+    <svg class="dock-icon" viewBox="0 0 24 24" width="26" height="26" aria-hidden="true" focusable="false"><g fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round"><path d="M12.4 3.6c1.8 1.8 2.7 3.8 2.6 5.6l1.2-1.2c1.6 1.7 2.6 3.7 2.6 6 0 3.7-2.9 6.4-6.7 6.4S5.3 17.7 5.3 14.3c0-3 1.9-5 4-7.1 1.2-1.2 2.3-2.4 3.1-3.6Z"/><path d="M7.5 18.8c.3-2.5 1.9-4.1 4.1-5.8 1.6-1.2 2.9-2.4 3.4-3.8m-4.5 11c.5-1.8 1.7-3 3.4-4.3 1.6-1.2 3-2.7 3.7-4.2"/></g></svg>
+  </a>
+  <a class="workspace-dock__item" href="#verify" data-dock-target="verify" aria-label="核验" title="核验">
+    <svg class="dock-icon" viewBox="0 0 24 24" width="26" height="26" aria-hidden="true" focusable="false"><g fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round"><path d="M11.5 19.5H6.8a2.3 2.3 0 0 1-2.3-2.3V6.8a2.3 2.3 0 0 1 2.3-2.3h7.9A2.3 2.3 0 0 1 17 6.8v3.1M8 8h5.5M8 11h3"/><g class="dock-icon-detail"><circle cx="15.3" cy="15.2" r="3.45"/><path d="m17.8 17.7 2.2 2.2"/></g></g></svg>
+  </a>
+  <a class="workspace-dock__item" href="#library" data-dock-target="library" aria-label="复盘库" title="复盘库">
+    <svg class="dock-icon" viewBox="0 0 24 24" width="26" height="26" aria-hidden="true" focusable="false"><g fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="5" width="16" height="6" rx="1.65"/><rect x="4" y="13" width="16" height="6" rx="1.65"/><path class="dock-icon-detail" d="M10 8h4m-4 8h4"/></g></svg>
+  </a>
+</nav>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script src="/particles.js"></script>
+<script src="/eeg.js?v=20261122-eeg-16"></script>
+<script src="/fuzzy-text.js"></script>
+<script src="/tech-text.js"></script>
+<script src="/metallic-paint.js"></script>
+<script src="/glass-surface.js"></script>
+<script src="/fold-text.js"></script>
+<script src="/swipe-row.js?v=20261122-share"></script>
+<script src="/review-library.js?v=20261122-review-tools"></script>
+<script src="/app.js?v=20261124-protocol"></script>
+<script>
+  // 顶栏 wordmark：React Bits TechText（原生移植版），按需调整下面的 props。
+  (function () {
+    var host = document.getElementById('brandWordmark');
+    document.getElementById('homeBrand').append(document.getElementById('siteBrand'));
+    if (!host || !window.TechText) return;
+    host.textContent = '';
+    host.classList.add('is-mounted');
+    window.LabPulseWordmark = window.TechText.create(host, {
+      text: 'LabPulse',
+      fontWeight: 600,
+      fontSize: 106,
+      letterSpacing: -0.03,
+      align: 'left',
+      reveal: 'letter',
+      dashLength: 4,
+      dashGap: 2,
+      strokeWidth: 1.5,
+      specks: 15,
+      selection: true,
+      labels: true,
+      draggable: false,
+      clickKick: true,
+      intro: 'none',
+      introDuration: 2,
+      sweep: true,
+      speed: 0.8,
+      guides: false,
+      accentColor: 'currentColor'
+    });
+  })();
+</script>
+
+<script>
+  // 为各工作区的主面板应用玻璃边缘。
+  (function () {
+    if (!window.GlassSurface) return;
+    var panels = document.querySelectorAll('.workspace-shell .panel');
+    for (var i = 0; i < panels.length; i++) {
+      window.GlassSurface.enhance(panels[i], {
+        renderer: 'auto',
+        borderRadius: 28,
+        borderWidth: 0.08,
+        blur: 3,
+        brightness: 50,
+        opacity: 1,
+        backgroundOpacity: 0,
+        saturation: 1.05,
+        distortionScale: -42,
+        greenOffset: 3,
+        blueOffset: 6
+      });
+    }
+  })();
+</script>
+<script>
+  // 左上角图标：把同一份 SVG 交给 MetallicPaint 渲染成流动金属，
+  // WebGL2 不可用时保留原来的静态 SVG 图标。
+  (function () {
+    var host = document.getElementById('brandMarkPaint');
+    var icon = document.querySelector('.brand-mark__svg');
+    if (!host || !icon || !window.MetallicPaint) return;
+    var markup = icon.outerHTML
+      .replace('width="42" height="42"', 'width="448" height="448"');
+    var source = 'data:image/svg+xml,' + encodeURIComponent(markup);
+    window.MetallicPaint.create(host, {
+      imageSrc: source,
+      color: '#ffffff',
+      backgroundColor: 'transparent',
+      density: 2,
+      softness: 0.08,
+      dispersion: 0.28,
+      distortion: 0.04,
+      edgeBend: 0.6,
+      angle: 70,
+      speed: 0.68,
+      cyclePause: 0,
+      intro: false,
+      scale: 1,
+      rotation: 0,
+      mouseTilt: 0,
+      dpr: 6
+    });
+  })();
+</script>
+
+</body>
+</html>

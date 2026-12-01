@@ -39,3 +39,19 @@ vendor/
 *.pkl
 OpenBCI-RAW-*.txt
 BrainFlow-RAW*.csv
+
+# DeepWorks 正式应用：源码与本地运行资料分开归档
+deepworks/LabPulse/incoming/*
+!deepworks/LabPulse/incoming/.gitkeep
+deepworks/LabPulse/media/*
+!deepworks/LabPulse/media/.gitkeep
+deepworks/LabPulse/reviews/*
+!deepworks/LabPulse/reviews/.gitkeep
+deepworks/LabPulse/review-backups/
+deepworks/**/opencode.jsonc*
+deepworks/**/deepworks.json
+.env
+.env.*
+!.env.example
+!deepworks/LabPulse/app/vendor/
+!deepworks/LabPulse/app/vendor/**

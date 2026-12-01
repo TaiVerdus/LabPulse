@@ -1,0 +1,275 @@
+{
+  "ok": true,
+  "schema": "labpulse.errp_candidates/v1",
+  "generated_at": "2026-11-23T21:39:15+08:00",
+  "session_id": "2026-11-23_errp-demo",
+  "mode": "event",
+  "eeg": {
+    "path": "<LABPULSE_ROOT>\\media\\errp-demo\\demo_errp_eeg.csv",
+    "format": "csv",
+    "sfreq_hz": 1000.0,
+    "channels": [
+      "EXG0",
+      "EXG1",
+      "EXG2",
+      "EXG3",
+      "EXG4",
+      "EXG5",
+      "EXG6",
+      "EXG7",
+      "EXG8",
+      "EXG9",
+      "EXG10",
+      "EXG11",
+      "EXG12",
+      "EXG13",
+      "EXG14",
+      "EXG15"
+    ],
+    "duration_s": 40.0,
+    "n_channels_used": 16,
+    "n_channels_model": 16,
+    "notes": [
+      "通用 CSV：按表头选数值列；无 time 列时按 250 Hz 假定时间轴。"
+    ],
+    "sfreq_model_input": 1000.0
+  },
+  "model": {
+    "path": "<LABPULSE_ROOT>\\models\\demo_errp_lda.pkl",
+    "scope": "synthetic_demo",
+    "channels": [
+      "EXG0",
+      "EXG1",
+      "EXG2",
+      "EXG3",
+      "EXG4",
+      "EXG5",
+      "EXG6",
+      "EXG7",
+      "EXG8",
+      "EXG9",
+      "EXG10",
+      "EXG11",
+      "EXG12",
+      "EXG13",
+      "EXG14",
+      "EXG15"
+    ],
+    "sfreq_model": 1000.0,
+    "tmin_s": -0.2,
+    "tmax_s": 0.6,
+    "feature_mode": "bins",
+    "trained_on": "程序生成的合成波形（errp_synthetic.py，seed=20261123）",
+    "metrics": {
+      "auc": 0.97,
+      "balanced_accuracy": 0.91,
+      "n_train": 900,
+      "n_test": 300,
+      "score_normal_median": 0.02,
+      "score_errp_median": 0.993
+    },
+    "inventory": {
+      "personal": false,
+      "demo": true,
+      "personal_path": "<LABPULSE_ROOT>\\models\\personal_errp_lda.pkl",
+      "demo_path": "<LABPULSE_ROOT>\\models\\demo_errp_lda.pkl",
+      "models_dir": "<LABPULSE_ROOT>\\models"
+    },
+    "setup_id": "synthetic-demo"
+  },
+  "alignment": {
+    "mode": "verified",
+    "offset_s": 0.0,
+    "method": "event_marker",
+    "note": "演示数据：反馈标记同时写入脑电与录像时间轴，两处锚点按构造一致（offset = 0 s）。",
+    "reason": "2 个事件标记换算出的偏移一致（差 ≤ 0.05 s）",
+    "tolerance_s": 0.05,
+    "markers": [
+      {
+        "label": "锚点 A",
+        "eeg_time_s": 8.0,
+        "video_time_s": 8.0
+      },
+      {
+        "label": "锚点 B",
+        "eeg_time_s": 36.0,
+        "video_time_s": 36.0
+      }
+    ],
+    "feedback_markers": [
+      {
+        "label": "反馈 1",
+        "eeg_time_s": 8.0,
+        "video_time_s": 8.0,
+        "source": "feedback_marker"
+      },
+      {
+        "label": "反馈 2",
+        "eeg_time_s": 18.0,
+        "video_time_s": 18.0,
+        "source": "feedback_marker"
+      },
+      {
+        "label": "反馈 3（正常）",
+        "eeg_time_s": 28.0,
+        "video_time_s": 28.0,
+        "source": "feedback_marker"
+      },
+      {
+        "label": "反馈 4",
+        "eeg_time_s": 36.0,
+        "video_time_s": 36.0,
+        "source": "feedback_marker"
+      }
+    ],
+    "anchor_labels": [
+      "锚点 A",
+      "锚点 B"
+    ],
+    "video_duration_s": 201.6
+  },
+  "events": {
+    "source": "feedback_marker",
+    "count": 4
+  },
+  "checks": [
+    {
+      "name": "文件读取",
+      "ok": true,
+      "detail": "csv · 16 通道 · 1000 Hz"
+    },
+    {
+      "name": "数据完整性",
+      "ok": true,
+      "detail": "100.0% 采样为有限值"
+    },
+    {
+      "name": "平线通道",
+      "ok": true,
+      "detail": "无"
+    },
+    {
+      "name": "饱和通道",
+      "ok": true,
+      "detail": "无"
+    },
+    {
+      "name": "通道顺序",
+      "ok": true,
+      "detail": "16 通道按模型顺序取用"
+    },
+    {
+      "name": "采样率",
+      "ok": true,
+      "detail": "文件 1000.0 Hz → 模型 1000 Hz"
+    }
+  ],
+  "missing": [],
+  "warnings": [
+    "当前使用合成演示模型：只用于验证界面与流程，不能作为个人 ErrP 结论。"
+  ],
+  "candidates": [
+    {
+      "eeg_time_s": 36.0,
+      "score": 0.9567,
+      "score_percentile": 99.7,
+      "label": "反馈 4",
+      "source": "feedback_marker",
+      "marker_video_time_s": 36.0,
+      "flag": true,
+      "id": "E4",
+      "label_text": "疑似 ErrP，待核验",
+      "video_time_s": 36.0,
+      "jump": {
+        "enabled": true,
+        "target_s": 33.0,
+        "lookback_s": 3.0,
+        "note": "已核对对齐：从察觉前 3 s 开始回看"
+      },
+      "window": {
+        "t0": 35.8,
+        "t1": 36.6
+      }
+    },
+    {
+      "eeg_time_s": 18.0,
+      "score": 0.8546,
+      "score_percentile": 98.7,
+      "label": "反馈 2",
+      "source": "feedback_marker",
+      "marker_video_time_s": 18.0,
+      "flag": true,
+      "id": "E2",
+      "label_text": "疑似 ErrP，待核验",
+      "video_time_s": 18.0,
+      "jump": {
+        "enabled": true,
+        "target_s": 15.0,
+        "lookback_s": 3.0,
+        "note": "已核对对齐：从察觉前 3 s 开始回看"
+      },
+      "window": {
+        "t0": 17.8,
+        "t1": 18.6
+      }
+    },
+    {
+      "eeg_time_s": 8.0,
+      "score": 0.2894,
+      "score_percentile": 92.9,
+      "label": "反馈 1",
+      "source": "feedback_marker",
+      "marker_video_time_s": 8.0,
+      "flag": false,
+      "id": "E1",
+      "label_text": "疑似 ErrP，待核验",
+      "video_time_s": 8.0,
+      "jump": {
+        "enabled": true,
+        "target_s": 5.0,
+        "lookback_s": 3.0,
+        "note": "已核对对齐：从察觉前 3 s 开始回看"
+      },
+      "window": {
+        "t0": 7.8,
+        "t1": 8.6
+      }
+    },
+    {
+      "eeg_time_s": 28.0,
+      "score": 0.005,
+      "score_percentile": 33.2,
+      "label": "反馈 3（正常）",
+      "source": "feedback_marker",
+      "marker_video_time_s": 28.0,
+      "flag": false,
+      "id": "E3",
+      "label_text": "疑似 ErrP，待核验",
+      "video_time_s": 28.0,
+      "jump": {
+        "enabled": true,
+        "target_s": 25.0,
+        "lookback_s": 3.0,
+        "note": "已核对对齐：从察觉前 3 s 开始回看"
+      },
+      "window": {
+        "t0": 27.8,
+        "t1": 28.6
+      }
+    }
+  ],
+  "skipped_events": [],
+  "summary": {
+    "n_events": 4,
+    "n_scored": 4,
+    "n_flagged": 2,
+    "rule": "flag = P(ErrP) ≥ 0.5 且高于全段 95% 时间点",
+    "model_scope": "synthetic_demo"
+  },
+  "limits": [
+    "候选只是「疑似 ErrP，待核验」；不得据此判定操作对错。",
+    "个人模型只适用于本人、同一设备与同一接线（setup_id）。",
+    "合成演示模型只能验证流程，不能用于真实结论。",
+    "视频仍是主证据；对齐未经核对时不做时间换算。"
+  ]
+}

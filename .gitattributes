@@ -7,3 +7,7 @@
 *.pdf  binary
 *.png  binary
 *.jpg  binary
+
+# 保留第三方分发源码与实验 Markdown 的原始格式
+deepworks/LabPulse/app/vendor/** -whitespace
+docs/experiments/** whitespace=-blank-at-eol

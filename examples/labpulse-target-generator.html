@@ -1,0 +1,440 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>LabPulse · 本轮目标</title>
+  <style>
+    :root {
+      --ink: #0f2740;
+      --muted: #64748b;
+      --line: #dbe8f0;
+      --accent: #0f766e;
+      --accent-soft: #ccfbf1;
+      --bg: #eef6fa;
+    }
+    * { box-sizing: border-box; }
+    html, body { min-height: 100%; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      display: grid;
+      place-items: center;
+      padding: 24px;
+      color: var(--ink);
+      font-family: "Segoe UI", "Microsoft YaHei", "PingFang SC", system-ui, -apple-system, sans-serif;
+      background:
+        radial-gradient(800px 420px at 12% 0%, rgba(56, 189, 248, .18), transparent 62%),
+        radial-gradient(700px 420px at 92% 12%, rgba(45, 212, 191, .14), transparent 58%),
+        linear-gradient(160deg, #f4fafd 0%, var(--bg) 55%, #f8fcfe 100%);
+      -webkit-font-smoothing: antialiased;
+    }
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      background-image:
+        linear-gradient(rgba(15, 39, 64, .035) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(15, 39, 64, .035) 1px, transparent 1px);
+      background-size: 40px 40px;
+      mask-image: radial-gradient(ellipse at 50% 10%, #000 0%, transparent 78%);
+    }
+    body[data-target="clear"] { --accent: #0f766e; --accent-soft: #ccfbf1; }
+    body[data-target="turbid"] { --accent: #b45309; --accent-soft: #fef3c7; }
+
+    .page { width: min(720px, 100%); position: relative; }
+    .top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      margin-bottom: 16px;
+    }
+    .brand { display: flex; align-items: center; gap: 12px; }
+    .logo {
+      width: 44px;
+      height: 44px;
+      border-radius: 14px;
+      display: grid;
+      place-items: center;
+      background: #fff;
+      border: 1px solid var(--line);
+      box-shadow: 0 10px 26px rgba(15, 39, 64, .07);
+    }
+    .logo svg { width: 26px; height: 26px; display: block; }
+    .name { font-size: 17px; font-weight: 800; letter-spacing: .2px; }
+    .sub { margin-top: 2px; color: var(--muted); font-size: 12px; }
+    .pill {
+      padding: 7px 11px;
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      background: rgba(255, 255, 255, .72);
+      color: var(--muted);
+      font-size: 11.5px;
+      white-space: nowrap;
+    }
+
+    .card {
+      position: relative;
+      overflow: hidden;
+      padding: 34px 34px 28px;
+      border: 1px solid rgba(219, 232, 240, .95);
+      border-radius: 28px;
+      background: rgba(255, 255, 255, .92);
+      box-shadow: 0 28px 70px rgba(15, 39, 64, .12);
+      backdrop-filter: blur(14px);
+    }
+    .card::before {
+      content: "";
+      position: absolute;
+      inset: 0 0 auto;
+      height: 190px;
+      pointer-events: none;
+      background: radial-gradient(ellipse at 18% 0%, var(--accent-soft), transparent 68%);
+      opacity: .95;
+      transition: background .35s;
+    }
+    .eyebrow {
+      position: relative;
+      z-index: 1;
+      color: var(--muted);
+      font-size: 11.5px;
+      letter-spacing: .14em;
+      text-transform: uppercase;
+    }
+    .row {
+      position: relative;
+      z-index: 1;
+      display: flex;
+      align-items: center;
+      gap: 26px;
+      margin: 22px 0 18px;
+    }
+    .tube-wrap {
+      flex: 0 0 104px;
+      width: 104px;
+      display: grid;
+      place-items: center;
+      filter: drop-shadow(0 18px 28px rgba(15, 39, 64, .14));
+    }
+    .tube { width: 88px; height: 132px; }
+    .copy { min-width: 0; }
+    .label { color: var(--muted); font-size: 13px; letter-spacing: .08em; }
+    .target {
+      margin: 7px 0 10px;
+      font-size: clamp(38px, 8vw, 62px);
+      line-height: 1.06;
+      letter-spacing: -.035em;
+      font-weight: 900;
+      color: var(--accent);
+      transition: color .25s;
+    }
+    .target.pop { animation: pop .32s ease-out; }
+    @keyframes pop {
+      0% { opacity: .2; transform: translateY(6px) scale(.985); }
+      100% { opacity: 1; transform: translateY(0) scale(1); }
+    }
+    .desc {
+      margin: 0;
+      max-width: 510px;
+      color: var(--muted);
+      font-size: 14.5px;
+      line-height: 1.7;
+    }
+
+    .actions {
+      position: relative;
+      z-index: 1;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      padding-top: 20px;
+      border-top: 1px solid var(--line);
+    }
+    .btn {
+      border: 1px solid transparent;
+      border-radius: 12px;
+      padding: 12px 19px;
+      font: inherit;
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: transform .15s, box-shadow .15s, background .15s, opacity .15s;
+    }
+    .btn:active { transform: translateY(1px); }
+    .btn:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+    .btn.primary {
+      color: #fff;
+      background: var(--accent);
+      box-shadow: 0 10px 24px rgba(15, 39, 64, .14);
+      transition: background .25s, box-shadow .15s, transform .15s;
+    }
+    .btn.primary:hover { box-shadow: 0 14px 30px rgba(15, 39, 64, .2); }
+    .btn.ghost {
+      color: var(--ink);
+      background: #fff;
+      border-color: var(--line);
+    }
+    .btn.ghost:hover { background: #f7fbfd; }
+    .btn:disabled { opacity: .4; cursor: not-allowed; transform: none; box-shadow: none; }
+
+    .meta {
+      position: relative;
+      z-index: 1;
+      margin-top: 12px;
+      color: #8ba0b3;
+      font-size: 11.5px;
+      line-height: 1.6;
+    }
+
+    footer {
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      padding: 16px 4px 0;
+      color: #8ba0b3;
+      font-size: 11.5px;
+    }
+
+    .toast {
+      position: fixed;
+      left: 50%;
+      bottom: 24px;
+      z-index: 10;
+      padding: 10px 15px;
+      border: 1px solid var(--line);
+      border-radius: 11px;
+      background: rgba(255, 255, 255, .96);
+      color: var(--ink);
+      font-size: 13px;
+      box-shadow: 0 12px 30px rgba(15, 39, 64, .15);
+      opacity: 0;
+      transform: translate(-50%, 12px);
+      pointer-events: none;
+      transition: opacity .2s, transform .2s;
+    }
+    .toast.show { opacity: 1; transform: translate(-50%, 0); }
+
+    @media (max-width: 620px) {
+      body { padding: 16px; }
+      .card { padding: 24px 20px 22px; border-radius: 22px; }
+      .row { align-items: flex-start; gap: 16px; }
+      .tube-wrap { flex-basis: 78px; width: 78px; }
+      .tube { width: 66px; height: 100px; }
+      .target { font-size: clamp(34px, 10vw, 48px); }
+      .actions .btn { flex: 1 1 auto; }
+    }
+    @media print {
+      body { background: #fff; padding: 0; }
+      body::before, .actions, .meta, footer, .toast, .pill { display: none !important; }
+      .page { width: 100%; }
+      .card { box-shadow: none; border: 1px solid #bbb; background: #fff; }
+      .card::before { display: none; }
+    }
+  </style>
+</head>
+<body data-target="clear">
+  <main class="page">
+    <header class="top">
+      <div class="brand">
+        <div class="logo" aria-hidden="true">
+          <svg viewBox="0 0 44 44" fill="none">
+            <path d="M4 24h7l3-8 5 17 4-12 3 6h10" stroke="#0f766e" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M7 34h30" stroke="#2dd4bf" stroke-width="1.6" stroke-linecap="round" opacity=".7"/>
+          </svg>
+        </div>
+        <div>
+          <div class="name">LabPulse</div>
+          <div class="sub">本轮任务卡</div>
+        </div>
+      </div>
+      <div class="pill">随机目标 · 单轮实验</div>
+    </header>
+
+    <section class="card" aria-live="polite">
+      <div class="eyebrow">任务卡只显示本轮目标</div>
+
+      <div class="row">
+        <div class="tube-wrap" aria-hidden="true">
+          <svg viewBox="0 0 72 108" class="tube">
+            <defs>
+              <linearGradient id="clearLiquid" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0" stop-color="#bae6fd" stop-opacity=".9"/>
+                <stop offset="1" stop-color="#38bdf8" stop-opacity=".55"/>
+              </linearGradient>
+              <linearGradient id="turbidLiquid" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0" stop-color="#fef3c7" stop-opacity=".98"/>
+                <stop offset="1" stop-color="#f59e0b" stop-opacity=".8"/>
+              </linearGradient>
+            </defs>
+            <rect x="19" y="6" width="34" height="11" rx="5" fill="#e0f2fe" stroke="#7dd3fc" stroke-width="1.5"/>
+            <path d="M22 17h28v57c0 13.5-5.5 20.5-14 20.5S22 87.5 22 74z" fill="#f8fcff" stroke="#94a3b8" stroke-width="2"/>
+            <path id="liquidShape" d="M26.5 48h19v26c0 8.2-3.8 13.2-9.5 13.2S26.5 82.2 26.5 74z" fill="url(#clearLiquid)"/>
+            <path d="M26.5 48h19" stroke="#fff" stroke-width="1.5" stroke-linecap="round"/>
+            <g id="bubbles" opacity=".6">
+              <circle cx="32" cy="58" r="2.2" fill="#fff" opacity=".7"/>
+              <circle cx="39" cy="66" r="1.5" fill="#fff" opacity=".55"/>
+              <circle cx="34" cy="75" r="1.8" fill="#fff" opacity=".5"/>
+            </g>
+            <g id="particles" opacity="0">
+              <circle cx="31" cy="57" r="1.2" fill="#92400e" opacity=".3"/>
+              <circle cx="38" cy="61" r="1.5" fill="#92400e" opacity=".26"/>
+              <circle cx="34" cy="68" r="1.1" fill="#92400e" opacity=".3"/>
+              <circle cx="40" cy="74" r="1.3" fill="#92400e" opacity=".24"/>
+              <circle cx="30" cy="79" r="1" fill="#92400e" opacity=".26"/>
+            </g>
+            <path d="M27 23v50" stroke="#fff" stroke-width="2" stroke-linecap="round" opacity=".75"/>
+          </svg>
+        </div>
+
+        <div class="copy">
+          <div class="label">本轮目标</div>
+          <h1 class="target" id="target">制备清澈样品</h1>
+          <p class="desc" id="desc">按这个目标准备或操作；任务卡只显示本轮目标。</p>
+        </div>
+      </div>
+
+      <div class="actions">
+        <button type="button" class="btn primary" id="generate">重新生成</button>
+        <button type="button" class="btn ghost" id="copy">复制目标</button>
+      </div>
+      <div class="meta" id="meta">每次生成独立随机；重新生成会覆盖当前目标。</div>
+    </section>
+
+    <footer>
+      <span>LabPulse · 单轮任务卡</span>
+      <span>只生成目标，不显示实际结果</span>
+    </footer>
+  </main>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    (() => {
+      const TARGETS = {
+        clear: {
+          label: "制备清澈样品",
+          desc: "按这个目标准备或操作；任务卡只显示本轮目标。",
+          liquid: "url(#clearLiquid)",
+          bubbles: "0.6",
+          particles: "0"
+        },
+        turbid: {
+          label: "制备浑浊样品",
+          desc: "按这个目标准备或操作；任务卡只显示本轮目标。",
+          liquid: "url(#turbidLiquid)",
+          bubbles: "0.08",
+          particles: "1"
+        }
+      };
+      const KEY = "labpulse.target.v1";
+      const targetEl = document.getElementById("target");
+      const descEl = document.getElementById("desc");
+      const metaEl = document.getElementById("meta");
+      const generateBtn = document.getElementById("generate");
+      const copyBtn = document.getElementById("copy");
+      const liquidShape = document.getElementById("liquidShape");
+      const bubbles = document.getElementById("bubbles");
+      const particles = document.getElementById("particles");
+      const toast = document.getElementById("toast");
+      let currentKey = null;
+      let toastTimer = null;
+
+      function pick() {
+        const buf = new Uint32Array(1);
+        if (window.crypto && window.crypto.getRandomValues) {
+          window.crypto.getRandomValues(buf);
+          return (buf[0] & 1) ? "turbid" : "clear";
+        }
+        return Math.random() < 0.5 ? "clear" : "turbid";
+      }
+
+      function render(key) {
+        const target = TARGETS[key];
+        if (!target) return;
+        currentKey = key;
+        document.body.dataset.target = key;
+        targetEl.textContent = target.label;
+        descEl.textContent = target.desc;
+        liquidShape.setAttribute("fill", target.liquid);
+        bubbles.setAttribute("opacity", target.bubbles);
+        particles.setAttribute("opacity", target.particles);
+        generateBtn.textContent = "重新生成";
+        copyBtn.disabled = false;
+        metaEl.textContent = "生成于 " + new Date().toLocaleString("zh-CN", { hour12: false }) + " · 重新生成会覆盖当前目标。";
+        targetEl.classList.remove("pop");
+        void targetEl.offsetWidth;
+        targetEl.classList.add("pop");
+      }
+
+      function save(key) {
+        try {
+          sessionStorage.setItem(KEY, JSON.stringify({ key, at: Date.now() }));
+        } catch (_) {}
+      }
+
+      function load() {
+        try {
+          const raw = sessionStorage.getItem(KEY);
+          if (!raw) return null;
+          const data = JSON.parse(raw);
+          return TARGETS[data.key] ? data.key : null;
+        } catch (_) {
+          return null;
+        }
+      }
+
+      function showToast(message) {
+        toast.textContent = message;
+        toast.classList.add("show");
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => toast.classList.remove("show"), 1800);
+      }
+
+      function generate(confirmReroll) {
+        if (confirmReroll && currentKey && !window.confirm("重新生成会覆盖当前目标，确定吗？")) return;
+        const key = pick();
+        render(key);
+        save(key);
+        showToast("已生成：" + TARGETS[key].label);
+      }
+
+      async function copyTarget() {
+        if (!currentKey) return;
+        const text = "目标：" + TARGETS[currentKey].label;
+        try {
+          await navigator.clipboard.writeText(text);
+          showToast("已复制目标");
+          return;
+        } catch (_) {}
+        const area = document.createElement("textarea");
+        area.value = text;
+        area.setAttribute("readonly", "");
+        area.style.position = "fixed";
+        area.style.opacity = "0";
+        document.body.appendChild(area);
+        area.select();
+        try {
+          document.execCommand("copy");
+          showToast("已复制目标");
+        } catch (_) {
+          showToast("复制失败，请手动选择");
+        }
+        area.remove();
+      }
+
+      generateBtn.addEventListener("click", () => generate(true));
+      copyBtn.addEventListener("click", copyTarget);
+
+      const saved = load();
+      if (saved) {
+        render(saved);
+      } else {
+        generate(false);
+      }
+    })();
+  </script>
+</body>
+</html>

@@ -1,0 +1,191 @@
+{
+  "schema_version": "labpulse.findings/v1",
+  "session_id": "2026-11-22_review-1342bf83",
+  "created_at": "2026-11-22T21:24:00+08:00",
+  "protocol": {
+    "title": "LabPulse 清澈样品制备规程 1.0",
+    "source": "企业知识库：LabPulse 样实验规程 / LabPulse_清澈样品制备_知识库规程.md",
+    "steps": [
+      {
+        "id": "S1",
+        "title": "打开任务卡确认目标",
+        "requirement": "打开网页任务卡，确认目标为“制备清澈样品”，并对应 T10、T11、T12 三个样品位。",
+        "acceptance": "任务卡或管号清楚入镜时核对文字。"
+      },
+      {
+        "id": "S2",
+        "title": "试剂摆放",
+        "requirement": "透明烧杯盛装 0.1 mol/L 碳酸钠溶液；六支试剂小管左列三支为 0.1 mol/L 氯化钙，右列三支为 0.1 mol/L 硫酸钠。",
+        "acceptance": "标签与取样位置可辨时核对液体来源。"
+      },
+      {
+        "id": "S3",
+        "title": "第一次加样（5 mL 碳酸钠）",
+        "requirement": "向三支样品管各加入 5 mL 碳酸钠溶液。",
+        "acceptance": "通过移液器或移液管的取液、加液动作核对；管号与体积仅在标签或刻度可辨时确认。"
+      },
+      {
+        "id": "S4",
+        "title": "放入白色广口瓶遮住液面",
+        "requirement": "将样品管放入白色广口瓶，以遮住液面。",
+        "acceptance": "逐支身份按可读标签确认。"
+      },
+      {
+        "id": "S5",
+        "title": "第二次加样（各 500 μL 硫酸钠）",
+        "requirement": "从右列三个硫酸钠取样位各取 500 μL，分别加入一支样品管。",
+        "acceptance": "位置、方向与管号清楚时核对取样位与样品管的对应关系。"
+      },
+      {
+        "id": "S6",
+        "title": "取管观察与举管展示",
+        "requirement": "静置后取出样品管，观察液体是否清澈，并举管展示以便回看。",
+        "acceptance": "液体清澈记为外观符合目标；出现白浊或沉淀记录外观偏离及画面依据；取管与举管展示若在不同时刻，须分别记录视频时间。"
+      }
+    ]
+  },
+  "video": {
+    "file": "<LOCAL_MEDIA_NOT_PUBLISHED>/5a2d9d27-a2ce-42bf-b1d3-6842c9cd5a35.mp4",
+    "duration_s": 201.6,
+    "fps": 29.97,
+    "note": "1920x1080，DJI OsmoPocket4，固定俯拍单机位；笔记本屏幕全程不在画面内。"
+  },
+  "eeg": {
+    "status": "ok",
+    "reason": null,
+    "file": "<LOCAL_MEDIA_NOT_PUBLISHED>/c66a9949-e903-401e-8fa7-49834df3718d.csv",
+    "format": "csv",
+    "sfreq_hz": 996,
+    "channels": [],
+    "offset_s": 13.15,
+    "alignment": {
+      "method": "file_timestamp",
+      "note": "脑电首行时间戳 2026-11-13T14:14:55.85Z，视频创建时间 2026-11-13T14:15:09Z，相差 13.15 s；脑电总长 215.34 s 比视频 201.60 s 多 13.74 s，两者一致（尾部仅多 0.59 s）。属推定对齐，精度约 ±0.5 s，无事件标记校验。"
+    },
+    "markers": [
+      {
+        "label": "Marker 1",
+        "eeg_time_s": 17.87
+      },
+      {
+        "label": "Marker 2",
+        "eeg_time_s": 193.572
+      }
+    ],
+    "feedback_markers": [
+      {
+        "label": "反馈（Marker 2）",
+        "eeg_time_s": 193.572,
+        "source": "file_marker",
+        "note": "BrainFlow Marker Channel 的第二个标记；使用者确认这是「看到结果 / 收到反馈」的时刻"
+      }
+    ]
+  },
+  "findings": [
+    {
+      "id": "F2",
+      "t_start_s": 59.8,
+      "t_end_s": 71.6,
+      "protocol_step": "S3",
+      "step_title": "第一次加样（5 mL 碳酸钠）",
+      "title": "样品管架整体离场约 12 秒，该时段加样与放瓶动作无画面",
+      "visual_evidence": "59.2 s 双手把装有 6 支样品管的白色管架抬离台面；59.8–71.6 s 画面内只剩玻璃烧杯、透明试剂架和笔记本，样品管架完全不在视野；约 72 s 管架重新出现在台面左前位置，位置较离场前更靠前。",
+      "evidence_status": "insufficient",
+      "review_advice": "回看 59.0–72.0 s；如有第二机位或现场记录，核对这段时间内三支样品管的 5 mL 碳酸钠加样是否完成、是否已放入广口瓶。",
+      "confidence": "high",
+      "source": "video"
+    },
+    {
+      "id": "F3",
+      "t_start_s": 84.4,
+      "t_end_s": 89.0,
+      "protocol_step": "S3",
+      "step_title": "第一次加样（5 mL 碳酸钠）",
+      "title": "画面仅见向一支管加样，其余样品管未入镜加样，管内液面不可判读",
+      "visual_evidence": "84.4–89.0 s 移液器吸头自上方插入管架左列最内侧那支管并停留数秒；其余 5 支管管口无吸头进入。6 支管均为磨砂半透明材质，全程看不到可辨的液柱高度或刻度，加样前后外观差异无法判断。",
+      "evidence_status": "insufficient",
+      "review_advice": "回看 84.4–89.0 s，确认吸头落点对应哪一支；再结合 59.8–71.6 s 盲区判断三支样品管是否都已完成 5 mL 加样，必要时用称重或刻度照片佐证用量。",
+      "confidence": "medium",
+      "source": "video"
+    },
+    {
+      "id": "F1",
+      "t_start_s": 138.2,
+      "t_end_s": 140.6,
+      "protocol_step": "S6",
+      "step_title": "取管观察与举管展示",
+      "title": "举到镜头前的试管标签可读为 T13，与本轮 T10–T12 不一致",
+      "visual_evidence": "138.2–140.6 s 右手把一支 15 mL 透明试管举到镜头前，管身红边标签上黑色手写字样可辨为 T13；管内约 1/5 高度透明液体。同一时段白色管架上 6 支磨砂样品管仍在原位，未被取出。",
+      "evidence_status": "clear",
+      "review_advice": "回看 138.2–140.6 s 并逐帧确认标签字符；核对该管是否属于本轮样品位（T10/T11/T12），若确为 T13 则需核对本轮编号与实际取样是否偏离计划。",
+      "confidence": "medium",
+      "source": "video"
+    },
+    {
+      "id": "F4",
+      "t_start_s": 146.0,
+      "t_end_s": 152.0,
+      "protocol_step": "S5",
+      "step_title": "第二次加样（各 500 μL 硫酸钠）",
+      "title": "向 SAMPLE 管深插吸头并停留，取样位与样品管的对应关系无法核对",
+      "visual_evidence": "147.4–151.2 s 移液器吸头深插入前排中央带“SAMPLE”手写标签的管，吸头接近管底并停留约 4 s，动作幅度大于常规 500 μL 加样；184.6–187.0 s 另有人从透明试剂架取出 2 支以上带红边标签的 15 mL 试管举到镜头前，随后离开画面，未见向样品管加液。",
+      "evidence_status": "insufficient",
+      "review_advice": "回看 146.0–152.0 s 与 184.6–187.0 s，确认吸头在管内是加样还是吹打混匀，以及取出的取样管分别对应哪一支样品管；取样位标签需有可读特写佐证。",
+      "confidence": "medium",
+      "source": "video"
+    },
+    {
+      "id": "F5",
+      "t_start_s": 160.0,
+      "t_end_s": 183.0,
+      "protocol_step": "S4",
+      "step_title": "放入白色广口瓶遮住液面",
+      "title": "反复握持并倾斜白色广口瓶，未见样品管进出瓶体",
+      "visual_evidence": "160.0–183.0 s 双手持续握住白色广口瓶，多次倾斜、上下移动并朝瓶口内察看；瓶体不透明，看不到瓶内是否有样品管；同期管架上 6 支样品管全部在原位，画面中未出现任何样品管被取出或放回的动作。",
+      "evidence_status": "insufficient",
+      "review_advice": "回看 160.0–183.0 s，确认广口瓶的实际用途（遮光暂存还是其他）以及样品管是否曾在瓶内；瓶内情况需现场记录或第二机位补充。",
+      "confidence": "medium",
+      "source": "video"
+    },
+    {
+      "id": "E1",
+      "t_start_s": 177.4,
+      "t_end_s": 181.9,
+      "protocol_step": "EEG",
+      "step_title": "反馈相关脑电",
+      "title": "疑似察觉异常：反馈后脑电窗口（未训练模型，待核验）",
+      "visual_evidence": "本条只有脑电线索，画面未判定：尚无个人模型，按反馈标记「反馈（Marker 2）」在脑电 03:13.6 直接截取窗口，窗口 193.4～194.2 s，未打分。",
+      "error_analysis": "来源 feedback_marker；对齐 file_timestamp（推定 ±0.5 s）；模型 untrained；尚未训练个人模型，本窗口只作待核验样本。",
+      "evidence_status": "insufficient",
+      "review_advice": "回看录像 02:57.4–03:01.9：确认 03:00.4 前后被试是否察觉到结果异常并做出纠正（时间按推定对齐 ±0.5 s，需核对）；核验结论会作为训练样本。",
+      "confidence": "low",
+      "source": "eeg",
+      "eeg_time_s": 193.572,
+      "errp_score": null,
+      "errp_label": "反馈（Marker 2）",
+      "errp_alignment": "inferred",
+      "errp_time_precision_s": 0.5
+    },
+    {
+      "id": "F6",
+      "t_start_s": 192.0,
+      "t_end_s": 201.6,
+      "protocol_step": "S6",
+      "step_title": "取管观察与举管展示",
+      "title": "录像结束前未见取管观察清澈度或举管展示",
+      "visual_evidence": "192.0–201.6 s 画面中人员手持手机低头查看，白色管架上 6 支样品管仍在原位；画面内没有取出样品管、对光观察液体清澈度或向镜头举管展示的动作，也未出现白浊或沉淀的外观记录。",
+      "evidence_status": "clear",
+      "review_advice": "确认 S6 是否在停止录像后完成；若已完成，补充取样观察的照片或短视频作为外观判据，否则该步骤缺少可回看的验收证据。",
+      "confidence": "high",
+      "source": "video"
+    }
+  ],
+  "limitations": [
+    "单机位固定俯拍，笔记本屏幕全程不在画面内，S1 的任务卡文字与目标确认无法核对。",
+    "6 支样品管为磨砂半透明材质，无刻度可读，液面与 5 mL 用量均不可判读。",
+    "59.8–71.6 s 样品管架整体离场，该时段对样品管的关键操作无画面。",
+    "白色广口瓶不透明，瓶内是否放有样品管无法从画面判断。",
+    "试剂小管标签仅 T13 一支在近景中可读，其余取样位标签与试剂身份未获可读特写。",
+    "脑电与视频为基于文件时间戳与总时长的推定对齐（offset +13.15 s，精度约 ±0.5 s），无事件标记严格校验。"
+  ]
+}

@@ -1,0 +1,157 @@
+<div id="lp-model-preview">
+  <div class="lp-preview-controls">
+    <label>查看阶段
+      <select id="lp-stage" aria-label="查看个人模型的阶段">
+        <option value="collect">积累数据</option>
+        <option value="ready">准备训练</option>
+        <option value="evaluated">查看效果</option>
+      </select>
+    </label>
+    <span>界面示意 · 所有数字为示例</span>
+  </div>
+  <section class="lp-model" aria-label="LabPulse 个人模型页面">
+    <header class="lp-head">
+      <div><span class="lp-brand">LabPulse</span><h2>个人模型</h2></div>
+      <span class="lp-sub">本人 · 固定接线 A</span>
+    </header>
+    <div class="lp-model-state" aria-live="polite">
+      <div><span class="lp-sub">当前版本</span><p id="lp-current">尚未训练</p></div>
+      <span id="lp-stage-name">积累数据</span>
+    </div>
+    <div class="lp-stats">
+      <div><span class="lp-sub">有效独立事件</span><strong id="lp-valid">32</strong><small id="lp-class-count">正常反馈 24 · 已察觉异常 8</small></div>
+      <div><span class="lp-sub">待补充记录</span><strong id="lp-pending">12</strong><small>待确认当时判断或反馈时刻</small></div>
+      <div><span class="lp-sub">已排除事件</span><strong id="lp-excluded">6</strong><small>伪迹、缺样或重复事件</small></div>
+    </div>
+    <section class="lp-section">
+      <div class="lp-section-head"><h3 id="lp-section-title">这次还缺什么</h3><span class="lp-sub" id="lp-data-scope">来自 1 次采集</span></div>
+      <div id="lp-collect">
+        <ul class="lp-gaps">
+          <li>有效异常事件仍少，继续记录正常和异常反馈。</li>
+          <li>还没有独立测试场次。</li>
+        </ul>
+        <details>
+          <summary>补全一条事件记录</summary>
+          <div class="lp-label-form">
+            <label>结果出现时，你当时怎么判断？
+              <select id="lp-awareness">
+                <option value="">待补充</option>
+                <option value="error">看见结果，察觉不符合预期</option>
+                <option value="normal">看见结果，判断符合预期</option>
+                <option value="uncertain">没看清或记不清</option>
+              </select>
+            </label>
+            <span class="lp-sub">反馈时刻待确认 · 暂存为待审核事件</span>
+          </div>
+        </details>
+      </div>
+      <div id="lp-ready" hidden>
+        <dl class="lp-split"><div><dt>开发数据</dt><dd>3 个场次 · 140 个事件</dd></div><div><dt>独立测试</dt><dd>另 1 个场次 · 40 个事件</dd></div></dl>
+        <p class="lp-sub">训练先生成候选版本，评估后再决定是否启用。</p>
+        <button type="button" class="lp-primary cursor-interaction" id="lp-train">训练候选模型</button>
+      </div>
+      <div id="lp-evaluated" hidden>
+        <div class="lp-evaluation">
+          <div><span>异常事件检出</span><strong>16 / 20</strong><small>漏掉 4 个</small></div>
+          <div><span>正常事件误报</span><strong>2 / 20</strong><small>18 个正确保留</small></div>
+          <div><span>平衡准确率</span><strong>85%</strong><small>仅本次独立测试</small></div>
+        </div>
+        <p class="lp-sub">测试来自单独采集的 40 个事件，均未参与训练。实际页面显示区间估计及测试来源。</p>
+        <div class="lp-version"><span id="lp-candidate">候选 v0.1 · 等待启用</span><button class="lp-primary cursor-interaction" id="lp-enable" type="button">启用此版本</button></div>
+      </div>
+    </section>
+    <footer class="lp-bottom"><span id="lp-next">继续核验时，合格的新事件会进入数据集。</span><span class="lp-sub">同一事件只计一次</span></footer>
+  </section>
+</div>
+<style>
+#lp-model-preview { color-scheme: light dark; font: 14px/1.65 "Microsoft YaHei", system-ui, sans-serif; color: light-dark(#243449,#dce9ff); }
+#lp-model-preview * { box-sizing: border-box; }
+#lp-model-preview [hidden] { display: none !important; }
+#lp-model-preview p, #lp-model-preview h2, #lp-model-preview h3 { margin: 0; }
+#lp-model-preview h2 { font-size: 23px; font-weight: 500; }
+#lp-model-preview h3 { font-size: 16px; font-weight: 500; }
+#lp-model-preview .lp-preview-controls { display: flex; align-items: center; flex-wrap: wrap; gap: 12px; margin-bottom: 16px; padding-right: 85px; }
+#lp-model-preview .lp-preview-controls > span { color: light-dark(#58687a,#a6b6cd); font-size: 12px; }
+#lp-model-preview label { display: grid; gap: 6px; }
+#lp-model-preview .lp-preview-controls label { display: flex; align-items: center; gap: 10px; }
+#lp-model-preview select { font: inherit; color: inherit; border: 1px solid light-dark(#c7d2e0,#31435e); border-radius: 8px; background: light-dark(#fff,#152239); padding: 7px 12px; max-width: 100%; }
+#lp-model-preview .lp-model { border: 1px solid light-dark(#d2deec,#273751); border-radius: 18px; background: light-dark(#f4f8ff,#0e1728); overflow: hidden; }
+#lp-model-preview .lp-head { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 16px; padding: 23px 26px; border-bottom: 1px solid light-dark(#dce5f0,#25344a); }
+#lp-model-preview .lp-brand { font-size: 12px; color: light-dark(#476185,#97b5de); }
+#lp-model-preview .lp-sub { color: light-dark(#52677f,#a4b6cf); font-size: 12px; }
+#lp-model-preview .lp-model-state { display: flex; justify-content: space-between; align-items: center; gap: 14px; padding: 20px 26px 4px; }
+#lp-model-preview #lp-current { font-size: 18px; }
+#lp-model-preview #lp-stage-name { color: light-dark(#365d8b,#8dcffc); }
+#lp-model-preview .lp-stats { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 20px; padding: 22px 26px; }
+#lp-model-preview .lp-stats > div { display: grid; align-content: start; gap: 4px; }
+#lp-model-preview .lp-stats strong { font-size: 28px; font-weight: 500; font-variant-numeric: tabular-nums; }
+#lp-model-preview small { display: block; font-size: 12px; color: light-dark(#52677f,#a4b6cf); }
+#lp-model-preview .lp-section { margin: 0 26px; padding: 18px 0 24px; border-top: 1px solid light-dark(#dce5f0,#25344a); }
+#lp-model-preview .lp-section-head { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 8px; margin-bottom: 16px; }
+#lp-model-preview .lp-gaps { margin: 0 0 16px; padding-left: 20px; }
+#lp-model-preview details { border-top: 1px solid light-dark(#dce5f0,#25344a); padding-top: 12px; }
+#lp-model-preview summary { cursor: default; }
+#lp-model-preview .lp-label-form { display: grid; gap: 12px; margin-top: 12px; }
+#lp-model-preview .lp-split { margin: 0 0 16px; display: grid; gap: 8px; }
+#lp-model-preview .lp-split > div { display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+#lp-model-preview dd { margin: 0; }
+#lp-model-preview .lp-primary { font: inherit; color: light-dark(#fff,#082138); background: light-dark(#305e89,#8dcffc); border: 0; border-radius: 8px; padding: 9px 15px; min-height: 40px; margin-top: 14px; }
+#lp-model-preview button:disabled { opacity: .6; }
+#lp-model-preview .lp-evaluation { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 16px; margin-bottom: 16px; }
+#lp-model-preview .lp-evaluation strong { display: block; font-size: 25px; font-weight: 500; font-variant-numeric: tabular-nums; }
+#lp-model-preview .lp-version { display: flex; align-items: center; justify-content: space-between; gap: 14px; flex-wrap: wrap; margin-top: 18px; }
+#lp-model-preview .lp-version button { margin: 0; }
+#lp-model-preview .lp-bottom { border-top: 1px solid light-dark(#dce5f0,#25344a); padding: 14px 26px; display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; font-size: 12px; }
+@media(max-width:520px) {
+  #lp-model-preview .lp-stats, #lp-model-preview .lp-evaluation { grid-template-columns: 1fr; gap: 14px; }
+  #lp-model-preview .lp-stats > div { grid-template-columns: 1fr auto; align-items: center; }
+  #lp-model-preview .lp-stats small { grid-column: 1/-1; }
+  #lp-model-preview .lp-head, #lp-model-preview .lp-model-state, #lp-model-preview .lp-stats, #lp-model-preview .lp-bottom { padding-left: 17px; padding-right: 17px; }
+  #lp-model-preview .lp-section { margin-left: 17px; margin-right: 17px; }
+}
+@media(pointer:coarse) { #lp-model-preview select, #lp-model-preview button { min-height: 44px; font-size: 16px; } }
+</style>
+<script>
+(function () {
+  const root = document.getElementById('lp-model-preview');
+  const get = id => root.querySelector('#' + id);
+  const allowed = ['collect', 'ready', 'evaluated'];
+  const saved = window.openai && window.openai.widgetState;
+  const initial = saved && saved.modelContent && saved.modelContent.stage;
+  let stage = allowed.includes(initial) ? initial : 'collect';
+  let enabled = false;
+  function draw() {
+    get('lp-stage').value = stage;
+    for (const key of allowed) get('lp-' + key).hidden = stage !== key;
+    const collecting = stage === 'collect';
+    get('lp-valid').textContent = collecting ? '32' : '180';
+    get('lp-class-count').textContent = collecting ? '正常反馈 24 · 已察觉异常 8' : '正常反馈 120 · 已察觉异常 60';
+    get('lp-data-scope').textContent = collecting ? '来自 1 次采集' : '来自 4 次采集';
+    get('lp-section-title').textContent = stage === 'collect' ? '这次还缺什么' : stage === 'ready' ? '训练前检查' : '独立测试结果';
+    get('lp-current').textContent = enabled ? 'v0.1 · 已启用（示例）' : '尚未启用个人模型';
+    get('lp-stage-name').textContent = stage === 'collect' ? '积累数据' : stage === 'ready' ? '数据已审核' : '候选版本已评估';
+    get('lp-candidate').textContent = enabled ? 'v0.1 已启用 · 可在后续复盘中使用' : '候选 v0.1 · 等待启用';
+    get('lp-enable').disabled = enabled;
+    get('lp-enable').textContent = enabled ? '已启用' : '启用此版本';
+  }
+  function remember() {
+    if (window.openai && window.openai.setWidgetState) window.openai.setWidgetState({
+      modelContent: {stage: stage, demo: true},
+      privateContent: {enabled: enabled}
+    }).catch(function () {});
+  }
+  get('lp-stage').addEventListener('change', function (event) {
+    stage = event.target.value; enabled = false; draw(); remember();
+  });
+  get('lp-train').addEventListener('click', function () {
+    stage = 'evaluated'; enabled = false; draw(); remember();
+  });
+  get('lp-enable').addEventListener('click', function () { enabled = true; draw(); remember(); });
+  window.addEventListener('openai:set_globals', function (event) {
+    const state = event.detail && event.detail.globals && event.detail.globals.widgetState;
+    const next = state && state.modelContent && state.modelContent.stage;
+    if (allowed.includes(next)) { stage = next; enabled = Boolean(state.privateContent && state.privateContent.enabled); draw(); }
+  });
+  draw();
+})();
+</script>

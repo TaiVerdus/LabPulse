@@ -1,0 +1,265 @@
+{
+  "video": "<EXPERIMENT_DATA_ROOT>\\视频\\DJI_20261113221514_0307_D.MP4",
+  "duration_s": 199.866,
+  "fps": 23.976,
+  "interval_s": 1.0,
+  "range": {
+    "start_s": 90.0,
+    "end_s": 132.0
+  },
+  "count": 42,
+  "frames": [
+    {
+      "index": 1,
+      "file": "frame_00001.jpg",
+      "t_start_s": 90.0,
+      "t_end_s": 91.0
+    },
+    {
+      "index": 2,
+      "file": "frame_00002.jpg",
+      "t_start_s": 91.0,
+      "t_end_s": 92.0
+    },
+    {
+      "index": 3,
+      "file": "frame_00003.jpg",
+      "t_start_s": 92.0,
+      "t_end_s": 93.0
+    },
+    {
+      "index": 4,
+      "file": "frame_00004.jpg",
+      "t_start_s": 93.0,
+      "t_end_s": 94.0
+    },
+    {
+      "index": 5,
+      "file": "frame_00005.jpg",
+      "t_start_s": 94.0,
+      "t_end_s": 95.0
+    },
+    {
+      "index": 6,
+      "file": "frame_00006.jpg",
+      "t_start_s": 95.0,
+      "t_end_s": 96.0
+    },
+    {
+      "index": 7,
+      "file": "frame_00007.jpg",
+      "t_start_s": 96.0,
+      "t_end_s": 97.0
+    },
+    {
+      "index": 8,
+      "file": "frame_00008.jpg",
+      "t_start_s": 97.0,
+      "t_end_s": 98.0
+    },
+    {
+      "index": 9,
+      "file": "frame_00009.jpg",
+      "t_start_s": 98.0,
+      "t_end_s": 99.0
+    },
+    {
+      "index": 10,
+      "file": "frame_00010.jpg",
+      "t_start_s": 99.0,
+      "t_end_s": 100.0
+    },
+    {
+      "index": 11,
+      "file": "frame_00011.jpg",
+      "t_start_s": 100.0,
+      "t_end_s": 101.0
+    },
+    {
+      "index": 12,
+      "file": "frame_00012.jpg",
+      "t_start_s": 101.0,
+      "t_end_s": 102.0
+    },
+    {
+      "index": 13,
+      "file": "frame_00013.jpg",
+      "t_start_s": 102.0,
+      "t_end_s": 103.0
+    },
+    {
+      "index": 14,
+      "file": "frame_00014.jpg",
+      "t_start_s": 103.0,
+      "t_end_s": 104.0
+    },
+    {
+      "index": 15,
+      "file": "frame_00015.jpg",
+      "t_start_s": 104.0,
+      "t_end_s": 105.0
+    },
+    {
+      "index": 16,
+      "file": "frame_00016.jpg",
+      "t_start_s": 105.0,
+      "t_end_s": 106.0
+    },
+    {
+      "index": 17,
+      "file": "frame_00017.jpg",
+      "t_start_s": 106.0,
+      "t_end_s": 107.0
+    },
+    {
+      "index": 18,
+      "file": "frame_00018.jpg",
+      "t_start_s": 107.0,
+      "t_end_s": 108.0
+    },
+    {
+      "index": 19,
+      "file": "frame_00019.jpg",
+      "t_start_s": 108.0,
+      "t_end_s": 109.0
+    },
+    {
+      "index": 20,
+      "file": "frame_00020.jpg",
+      "t_start_s": 109.0,
+      "t_end_s": 110.0
+    },
+    {
+      "index": 21,
+      "file": "frame_00021.jpg",
+      "t_start_s": 110.0,
+      "t_end_s": 111.0
+    },
+    {
+      "index": 22,
+      "file": "frame_00022.jpg",
+      "t_start_s": 111.0,
+      "t_end_s": 112.0
+    },
+    {
+      "index": 23,
+      "file": "frame_00023.jpg",
+      "t_start_s": 112.0,
+      "t_end_s": 113.0
+    },
+    {
+      "index": 24,
+      "file": "frame_00024.jpg",
+      "t_start_s": 113.0,
+      "t_end_s": 114.0
+    },
+    {
+      "index": 25,
+      "file": "frame_00025.jpg",
+      "t_start_s": 114.0,
+      "t_end_s": 115.0
+    },
+    {
+      "index": 26,
+      "file": "frame_00026.jpg",
+      "t_start_s": 115.0,
+      "t_end_s": 116.0
+    },
+    {
+      "index": 27,
+      "file": "frame_00027.jpg",
+      "t_start_s": 116.0,
+      "t_end_s": 117.0
+    },
+    {
+      "index": 28,
+      "file": "frame_00028.jpg",
+      "t_start_s": 117.0,
+      "t_end_s": 118.0
+    },
+    {
+      "index": 29,
+      "file": "frame_00029.jpg",
+      "t_start_s": 118.0,
+      "t_end_s": 119.0
+    },
+    {
+      "index": 30,
+      "file": "frame_00030.jpg",
+      "t_start_s": 119.0,
+      "t_end_s": 120.0
+    },
+    {
+      "index": 31,
+      "file": "frame_00031.jpg",
+      "t_start_s": 120.0,
+      "t_end_s": 121.0
+    },
+    {
+      "index": 32,
+      "file": "frame_00032.jpg",
+      "t_start_s": 121.0,
+      "t_end_s": 122.0
+    },
+    {
+      "index": 33,
+      "file": "frame_00033.jpg",
+      "t_start_s": 122.0,
+      "t_end_s": 123.0
+    },
+    {
+      "index": 34,
+      "file": "frame_00034.jpg",
+      "t_start_s": 123.0,
+      "t_end_s": 124.0
+    },
+    {
+      "index": 35,
+      "file": "frame_00035.jpg",
+      "t_start_s": 124.0,
+      "t_end_s": 125.0
+    },
+    {
+      "index": 36,
+      "file": "frame_00036.jpg",
+      "t_start_s": 125.0,
+      "t_end_s": 126.0
+    },
+    {
+      "index": 37,
+      "file": "frame_00037.jpg",
+      "t_start_s": 126.0,
+      "t_end_s": 127.0
+    },
+    {
+      "index": 38,
+      "file": "frame_00038.jpg",
+      "t_start_s": 127.0,
+      "t_end_s": 128.0
+    },
+    {
+      "index": 39,
+      "file": "frame_00039.jpg",
+      "t_start_s": 128.0,
+      "t_end_s": 129.0
+    },
+    {
+      "index": 40,
+      "file": "frame_00040.jpg",
+      "t_start_s": 129.0,
+      "t_end_s": 130.0
+    },
+    {
+      "index": 41,
+      "file": "frame_00041.jpg",
+      "t_start_s": 130.0,
+      "t_end_s": 131.0
+    },
+    {
+      "index": 42,
+      "file": "frame_00042.jpg",
+      "t_start_s": 131.0,
+      "t_end_s": 132.0
+    }
+  ]
+}

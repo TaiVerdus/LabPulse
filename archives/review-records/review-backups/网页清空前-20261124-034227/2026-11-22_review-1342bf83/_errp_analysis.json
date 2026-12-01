@@ -1,0 +1,165 @@
+{
+  "ok": true,
+  "schema": "labpulse.errp_candidates/v1",
+  "generated_at": "2026-11-23T23:49:56+08:00",
+  "session_id": "2026-11-22_review-1342bf83",
+  "mode": "event",
+  "eeg": {
+    "path": "<LABPULSE_ROOT>\\incoming\\c66a9949-e903-401e-8fa7-49834df3718d.csv",
+    "format": "brainflow",
+    "sfreq_hz": 996.278,
+    "channels": [
+      "EXG0",
+      "EXG1",
+      "EXG2",
+      "EXG3",
+      "EXG4",
+      "EXG5",
+      "EXG6",
+      "EXG7",
+      "EXG8",
+      "EXG9",
+      "EXG10",
+      "EXG11",
+      "EXG12",
+      "EXG13",
+      "EXG14",
+      "EXG15"
+    ],
+    "duration_s": 215.34,
+    "n_channels_used": 16,
+    "n_channels_model": 0,
+    "notes": [
+      "无表头 BrainFlow CSV：列 1–16 为 EXG，列 30 为 Unix 时间戳，列 31 为 Marker。",
+      "采样率由时间戳总跨度估计（网络到达时间，非毫秒级时钟）。"
+    ]
+  },
+  "model": {
+    "path": null,
+    "scope": "untrained",
+    "channels": [],
+    "sfreq_model": null,
+    "tmin_s": -0.2,
+    "tmax_s": 0.6,
+    "feature_mode": null,
+    "trained_on": null,
+    "metrics": null,
+    "inventory": {
+      "personal": false,
+      "demo": true,
+      "personal_path": "<LABPULSE_ROOT>\\models\\personal_errp_lda.pkl",
+      "demo_path": "<LABPULSE_ROOT>\\models\\demo_errp_lda.pkl",
+      "models_dir": "<LABPULSE_ROOT>\\models"
+    }
+  },
+  "alignment": {
+    "mode": "inferred",
+    "offset_s": 13.15,
+    "method": "file_timestamp",
+    "note": "脑电首行时间戳 2026-11-13T14:14:55.85Z，视频创建时间 2026-11-13T14:15:09Z，相差 13.15 s；脑电总长 215.34 s 比视频 201.60 s 多 13.74 s，两者一致（尾部仅多 0.59 s）。属推定对齐，精度约 ±0.5 s，无事件标记校验。",
+    "reason": "仅有文件时间戳推定的偏移，未经事件标记核对",
+    "tolerance_s": 0.5,
+    "markers": [
+      {
+        "label": "Marker 1",
+        "eeg_time_s": 17.87,
+        "video_time_s": null
+      },
+      {
+        "label": "Marker 2",
+        "eeg_time_s": 193.572,
+        "video_time_s": null
+      }
+    ],
+    "feedback_markers": [
+      {
+        "label": "反馈（Marker 2）",
+        "eeg_time_s": 193.572,
+        "video_time_s": null,
+        "source": "feedback_marker"
+      }
+    ],
+    "anchor_labels": [
+      "Marker 1",
+      "Marker 2"
+    ],
+    "video_duration_s": 201.6
+  },
+  "events": {
+    "source": "feedback_marker",
+    "count": 1
+  },
+  "checks": [
+    {
+      "name": "个人模型",
+      "ok": false,
+      "detail": "尚未训练；事件模式按反馈标记直接取窗，不评分"
+    },
+    {
+      "name": "文件读取",
+      "ok": true,
+      "detail": "brainflow · 16 通道 · 996 Hz"
+    },
+    {
+      "name": "数据完整性",
+      "ok": true,
+      "detail": "100.0% 采样为有限值"
+    },
+    {
+      "name": "平线通道",
+      "ok": false,
+      "detail": "EXG3"
+    },
+    {
+      "name": "饱和通道",
+      "ok": true,
+      "detail": "无"
+    }
+  ],
+  "missing": [],
+  "warnings": [
+    "没有个人模型：本次不评分，按反馈事件直接截窗；逐条核验后可用这些标签训练个人模型。",
+    "视频↔脑电只有文件时间戳推定的偏移（推定对齐 ±0.5 s）：可以跳转，但时间需核对。"
+  ],
+  "candidates": [
+    {
+      "eeg_time_s": 193.572,
+      "score": null,
+      "score_percentile": null,
+      "label": "反馈（Marker 2）",
+      "source": "feedback_marker",
+      "marker_video_time_s": null,
+      "flag": true,
+      "scoring": "untrained",
+      "id": "E1",
+      "label_text": "待核验窗口",
+      "video_time_s": 180.422,
+      "jump": {
+        "enabled": true,
+        "target_s": 177.422,
+        "lookback_s": 3.0,
+        "estimated": true,
+        "tolerance_s": 0.5,
+        "note": "推定对齐（±0.5 s）：从察觉前 3 s 开始回看，需核对"
+      },
+      "window": {
+        "t0": 193.372,
+        "t1": 194.172
+      }
+    }
+  ],
+  "skipped_events": [],
+  "summary": {
+    "n_events": 1,
+    "n_scored": 0,
+    "n_flagged": 1,
+    "rule": "未训练：每个反馈事件直接取窗，flag=true",
+    "model_scope": "untrained"
+  },
+  "limits": [
+    "候选只是「疑似 ErrP，待核验」；不得据此判定操作对错。",
+    "个人模型只适用于本人、同一设备与同一接线（setup_id）。",
+    "合成演示模型只能验证流程，不能用于真实结论。",
+    "视频仍是主证据；推定对齐（±0.5 s）的录像时间需人工核对。"
+  ]
+}

@@ -1,0 +1,686 @@
+{
+  "snapshot_date": "2026-12-01",
+  "hash_basis": "Git blob 内容的字节与 SHA-256；校验下载文本时须使用仓库原始 LF 内容，避免本机自动换行转换。清单不对自身求哈希。",
+  "files": [
+    {
+      "path": ".gitattributes",
+      "bytes": 304,
+      "sha256": "aa04b65bcb35e44dfaeb25cd8506e7568c2137e24dec9ff091afa66bbc6c131d"
+    },
+    {
+      "path": ".gitignore",
+      "bytes": 916,
+      "sha256": "0f4ef125f89ee719499c353608d5ccc825d3e51c1a02dba30ca95fdea1fdb506"
+    },
+    {
+      "path": "README.md",
+      "bytes": 1894,
+      "sha256": "0b502e9999d6c22c9ff3a79d651e036482e6a6b2c564b83e382a83032d85ab7c"
+    },
+    {
+      "path": "archives/README.md",
+      "bytes": 662,
+      "sha256": "035e7a12d63d3a546a77b4c6f3e716518df1a17bb784243f0d642136a4f3ffa6"
+    },
+    {
+      "path": "archives/local-artifact-index-2026-12-01.json",
+      "bytes": 439286,
+      "sha256": "c169d5f901adf7c37c2463bfa371dd01474c8bde7876e50506197c49572768eb"
+    },
+    {
+      "path": "archives/planning-2026-12-01/OFFLINE-START.md",
+      "bytes": 1433,
+      "sha256": "a2d5809203cbd90d6fe12d11f990c0e8bf348fd747d01703e08ceb768e4c2b8a"
+    },
+    {
+      "path": "archives/planning-2026-12-01/docs/ExpandableEEG-离线联调笔记.md",
+      "bytes": 4729,
+      "sha256": "4c2450814904e8b295b02d7fa03768adf0e5dc2521a7f1e527ddcccf2a01ed72"
+    },
+    {
+      "path": "archives/planning-2026-12-01/docs/MetaBCI-适用性调研.md",
+      "bytes": 3937,
+      "sha256": "feb00fdfc78ea8e26c1f56514871bde5fcb8e32a55e6964b5bdbd6c9727e54f4"
+    },
+    {
+      "path": "archives/planning-2026-12-01/docs/competition/滴普杯参赛倒排计划.md",
+      "bytes": 4835,
+      "sha256": "d6a61ec70f2d356d6538da434452029a25e5bd746b651cb38ec209fdc193d1b2"
+    },
+    {
+      "path": "archives/planning-2026-12-01/docs/无设备阶段决策记录.md",
+      "bytes": 1752,
+      "sha256": "19f26e5476c0787a4280843f028670f36c06645fce7d8467150dde5f0378f181"
+    },
+    {
+      "path": "archives/planning-2026-12-01/docs/无设备阶段操作手册.md",
+      "bytes": 4625,
+      "sha256": "3184ff44b7861c0e6efa22141137b3b1617d4b3aad47e1d59d39b05a2598b801"
+    },
+    {
+      "path": "archives/planning-2026-12-01/docs/湿实验反馈先导.md",
+      "bytes": 1723,
+      "sha256": "d855960af06d624349ac754479c28721a8d6e70d52126ad745e88d1286e73be2"
+    },
+    {
+      "path": "archives/planning-2026-12-01/docs/现场联调清单.md",
+      "bytes": 6256,
+      "sha256": "5a96becb43dd0c2f629ba6b67c618544e1ae607efd473fef91aaa4bc5cb00223"
+    },
+    {
+      "path": "archives/planning-2026-12-01/offline/__init__.py",
+      "bytes": 71,
+      "sha256": "b198376c8998abcde44092e2cb42c11489a7d08955437b86be447d6896122145"
+    },
+    {
+      "path": "archives/planning-2026-12-01/offline/fetch.py",
+      "bytes": 1719,
+      "sha256": "b2b93bc1f88ac3eeb88f71b93b2c8a0829aab1fd2f7901b114410240d3685dea"
+    },
+    {
+      "path": "archives/planning-2026-12-01/offline/health.py",
+      "bytes": 1104,
+      "sha256": "ad9422b20bea188a867a67c4e1b085c77d1a9e61306d65d2b0c053a6fdb3fed6"
+    },
+    {
+      "path": "archives/planning-2026-12-01/offline/pipeline.py",
+      "bytes": 10462,
+      "sha256": "1da4fdfd0d03896e5d74c7bf48b51e0d54d2d2bd055e5275dc28ebedae635290"
+    },
+    {
+      "path": "archives/planning-2026-12-01/offline/replay.py",
+      "bytes": 1153,
+      "sha256": "95e64a70c9f26888ef86bef3708ff69f53b146c48bf960b8d91e18bb38d34efd"
+    },
+    {
+      "path": "archives/planning-2026-12-01/offline/report.py",
+      "bytes": 4994,
+      "sha256": "290e4726723c698060d727286725281e80bc2209a881d5fd41d4fd20a5d09f9c"
+    },
+    {
+      "path": "archives/planning-2026-12-01/offline/screen.py",
+      "bytes": 3853,
+      "sha256": "f563cccfa67025c55b1ebbf0e9337d24debf07a597b97d3e70a485cca6b278aa"
+    },
+    {
+      "path": "archives/planning-2026-12-01/offline/selftest.py",
+      "bytes": 1921,
+      "sha256": "0cc58196297aebdfddc32f9f7664ed8426884092c03d74a8304cf0db2ae39036"
+    },
+    {
+      "path": "archives/planning-2026-12-01/offline/stream.py",
+      "bytes": 5579,
+      "sha256": "dae7d14eefdadf82c988c396ed463135df96d0689ceb7a14d31c950aea79f818"
+    },
+    {
+      "path": "archives/planning-2026-12-01/requirements-offline.txt",
+      "bytes": 96,
+      "sha256": "fb0dec3455d73ab04949f9e48f415d606db5d0de8bc18429ce2adb9991a57fb4"
+    },
+    {
+      "path": "archives/planning-2026-12-01/tests/test_offline.py",
+      "bytes": 2671,
+      "sha256": "7f1c59ae8c43839d07ffd461f83290553c7e86a0dbb7e7e25a2ee49fe638d5e3"
+    },
+    {
+      "path": "archives/review-records/review-backups/网页清空前-20261124-034227/2026-11-13_clear-sample-kb/_frames/close/index.json",
+      "bytes": 5873,
+      "sha256": "3d31cafea31b3d7ddfa417f23d8de4a4c9ebc0323bfd2812e24479f6400235b0"
+    },
+    {
+      "path": "archives/review-records/review-backups/网页清空前-20261124-034227/2026-11-13_clear-sample-kb/_frames/close_a/index.json",
+      "bytes": 4993,
+      "sha256": "3981cf4ff0b3fdc90ab7a9fcc989417af7e53ba5d5bc67b926aede726990baf4"
+    },
+    {
+      "path": "archives/review-records/review-backups/网页清空前-20261124-034227/2026-11-13_clear-sample-kb/_frames/close_b/index.json",
+      "bytes": 4133,
+      "sha256": "608e5e7926fed1d84ef5eb98d8a4b751d7e2856d26d6ccd932a6d79b3e2699de"
+    },
+    {
+      "path": "archives/review-records/review-backups/网页清空前-20261124-034227/2026-11-13_clear-sample-kb/_frames/main/index.json",
+      "bytes": 5870,
+      "sha256": "02b83e9badb9439febaee309f2366073cced2004107d5d682492a127f30ba9ec"
+    },
+    {
+      "path": "archives/review-records/review-backups/网页清空前-20261124-034227/2026-11-13_clear-sample-kb/_frames/main_a/index.json",
+      "bytes": 6112,
+      "sha256": "8bdd6f24337f7d74fe65844b940330974232ba792a3954e5ffc0335581af5352"
+    },
+    {
+      "path": "archives/review-records/review-backups/网页清空前-20261124-034227/2026-11-13_clear-sample-kb/_frames/main_b/index.json",
+      "bytes": 4784,
+      "sha256": "387f1d3c89b0825cde92d252fb59189f1b1c783654ee04844cf507d4fae64b1d"
+    },
+    {
+      "path": "archives/review-records/review-backups/网页清空前-20261124-034227/2026-11-13_clear-sample-kb/_frames/main_c/index.json",
+      "bytes": 3134,
+      "sha256": "adeb28f472bc51a41b03fb7ae5411e3baf577208d6f2a78a287e4a1f06af7649"
+    },
+    {
+      "path": "archives/review-records/review-backups/网页清空前-20261124-034227/2026-11-13_clear-sample-kb/findings.json",
+      "bytes": 6821,
+      "sha256": "091db62a82b2c8476a4cdaf9d91675c97a60bdcc832ed504ec8de6aa1c274498"
+    },
+    {
+      "path": "archives/review-records/review-backups/网页清空前-20261124-034227/2026-11-13_clear-sample-kb/report.md",
+      "bytes": 8142,
+      "sha256": "4658bcc1c03d8fc0f433e48ef31e18f95a2bf0306dabc04076d2434d87a0a83a"
+    },
+    {
+      "path": "archives/review-records/review-backups/网页清空前-20261124-034227/2026-11-22_review-1342bf83/_eeg_probe.json",
+      "bytes": 906,
+      "sha256": "b86d4c79b87c7e0154ddf8c53635a84fc731677d98e14ee571860f6fdb27d98c"
+    },
+    {
+      "path": "archives/review-records/review-backups/网页清空前-20261124-034227/2026-11-22_review-1342bf83/_errp_analysis.json",
+      "bytes": 4499,
+      "sha256": "32ea74d7e273da4a2465f88c0995706278f3d07cd3952957eaae661a44f015a9"
+    },
+    {
+      "path": "archives/review-records/review-backups/网页清空前-20261124-034227/2026-11-22_review-1342bf83/_frames/d_add2/index.json",
+      "bytes": 7070,
+      "sha256": "513a4e2c53df02fee694445ed9b40dbfed363bf2f854cc2b60a41ffc8f4fc5d1"
+    },
+    {
+      "path": "archives/review-records/review-backups/网页清空前-20261124-034227/2026-11-22_review-1342bf83/_frames/d_jar/index.json",
+      "bytes": 12197,
+      "sha256": "b8cadfcc14ae15e6f0d9e01c3183dafa6e051701977c9bb41510bba7d81a75f0"
+    },
+    {
+      "path": "archives/review-records/review-backups/网页清空前-20261124-034227/2026-11-22_review-1342bf83/_frames/d_pre/index.json",
+      "bytes": 6948,
+      "sha256": "d3d673ece5a5fbb3c1c5b5332f42e3dee0ddc3ced57f7a70dfc4e94bd0678dc2"
+    },
+    {
+      "path": "archives/review-records/review-backups/网页清空前-20261124-034227/2026-11-22_review-1342bf83/_frames/d_rack/index.json",
+      "bytes": 11995,
+      "sha256": "b1d2bd01343dc038f395274b20069ed020f6e8e574099fd7d95c1f9ed75f5b31"
+    },
+    {
+      "path": "archives/review-records/review-backups/网页清空前-20261124-034227/2026-11-22_review-1342bf83/_frames/d_t13/index.json",
+      "bytes": 8210,
+      "sha256": "acd1bf68e6daedab7f13ce261abb549e3790cca3f697d3822ee3ade20e7162d3"
+    },
+    {
+      "path": "archives/review-records/review-backups/网页清空前-20261124-034227/2026-11-22_review-1342bf83/_frames/d_tail/index.json",
+      "bytes": 7640,
+      "sha256": "d005aecf8b6d6a262123ac1e6bffb6a9e0f57f6194e61d8f9fd7576b3c37c264"
+    },
+    {
+      "path": "archives/review-records/review-backups/网页清空前-20261124-034227/2026-11-22_review-1342bf83/_frames/index.json",
+      "bytes": 11641,
+      "sha256": "d61380ed8d05261eacdfdd8e4639baec62414ddff94e4a4f56d4e69e0597891e"
+    },
+    {
+      "path": "archives/review-records/review-backups/网页清空前-20261124-034227/2026-11-22_review-1342bf83/findings.json",
+      "bytes": 10403,
+      "sha256": "4a82b04cec71db66c76bbdd79d68b67ffb3190dd4d23ad6104553aaac93ecaf7"
+    },
+    {
+      "path": "archives/review-records/review-backups/网页清空前-20261124-034227/2026-11-22_review-1342bf83/report.md",
+      "bytes": 12757,
+      "sha256": "ad297dd4c6f8b15fdca998f59c3b1abe09e86eb8f83eb460ff9f2c16ecbe6986"
+    },
+    {
+      "path": "archives/review-records/review-backups/网页清空前-20261124-034227/2026-11-23_errp-demo/_errp_analysis.json",
+      "bytes": 6600,
+      "sha256": "3147045139d6618f3c0ccdd9267c5cb197ebe387ea9a0d1fc2010f230c2ebe1d"
+    },
+    {
+      "path": "archives/review-records/review-backups/网页清空前-20261124-034227/2026-11-23_errp-demo/findings.json",
+      "bytes": 5134,
+      "sha256": "542dccf1df1c153d3d809458851bbb6453a8acb65e41704dd43135a658bef75c"
+    },
+    {
+      "path": "archives/review-records/review-backups/网页清空前-20261124-034227/2026-11-23_errp-demo/report.md",
+      "bytes": 5278,
+      "sha256": "e80257a394de8fc17b40d6521a0b6226d8b5bee34d3ebce538bef4c614b2d2be"
+    },
+    {
+      "path": "archives/review-records/reviews/2026-11-23_errp-demo/_errp_analysis.json",
+      "bytes": 6600,
+      "sha256": "3147045139d6618f3c0ccdd9267c5cb197ebe387ea9a0d1fc2010f230c2ebe1d"
+    },
+    {
+      "path": "archives/review-records/reviews/2026-11-23_errp-demo/findings.json",
+      "bytes": 5134,
+      "sha256": "542dccf1df1c153d3d809458851bbb6453a8acb65e41704dd43135a658bef75c"
+    },
+    {
+      "path": "archives/review-records/reviews/2026-11-23_errp-demo/report.md",
+      "bytes": 5278,
+      "sha256": "e80257a394de8fc17b40d6521a0b6226d8b5bee34d3ebce538bef4c614b2d2be"
+    },
+    {
+      "path": "archives/review-records/reviews/2026-11-24_review-35fc523c/_eeg_probe.json",
+      "bytes": 1374,
+      "sha256": "13d802e73b0c207a908b643877f083e259e59bb1a5323df46f629bb6885e4890"
+    },
+    {
+      "path": "archives/review-records/reviews/2026-11-24_review-35fc523c/_frames/index.json",
+      "bytes": 11641,
+      "sha256": "94b598ac38a2c94320277bea795d4ab9e264d12bdc92cb49ca0d8007874973fc"
+    },
+    {
+      "path": "archives/review-records/reviews/2026-11-24_review-35fc523c/_verifications.json",
+      "bytes": 824,
+      "sha256": "4ba5914199db18cf146d90cec4380701de7339ef973ac62f2066b96213b0d6a4"
+    },
+    {
+      "path": "archives/review-records/reviews/2026-11-24_review-35fc523c/findings.json",
+      "bytes": 10940,
+      "sha256": "04141753949e00785384d947d948e22a88fb013849c7ac924716d4189f1c7c84"
+    },
+    {
+      "path": "archives/review-records/reviews/2026-11-24_review-35fc523c/report.md",
+      "bytes": 13893,
+      "sha256": "53904adbfb7e10aa5243dadd3a46b5fce876974f535a7bafe814bcfb4d7b3535"
+    },
+    {
+      "path": "archives/review-records/reviews/2026-11-24_review-52fe9991/_eeg_probe.json",
+      "bytes": 906,
+      "sha256": "a38af6fa8922bd760e6cf7be9791c4db0d0af8d27236410e7960412112e9e5dc"
+    },
+    {
+      "path": "archives/review-records/reviews/2026-11-24_review-52fe9991/_frames/detail_a/index.json",
+      "bytes": 11593,
+      "sha256": "00dd7d5ca4551cf9c0da324ec6b68f5f4cb141c08b3cf6a3957b95086ffcda0d"
+    },
+    {
+      "path": "archives/review-records/reviews/2026-11-24_review-52fe9991/_frames/index.json",
+      "bytes": 11527,
+      "sha256": "497532bfabd3beb71ba90b38858c52e89d182ae80304f2e15ef69ecc2f607a03"
+    },
+    {
+      "path": "deepworks/.opencode/skills/labpulse-review/SKILL.md",
+      "bytes": 18223,
+      "sha256": "4b7e62076f1c6001253cd9917b7a6c54babe7cf582b04ab5b54d2d56def74947"
+    },
+    {
+      "path": "deepworks/.opencode/skills/labpulse-review/scripts/eeg_probe.py",
+      "bytes": 16896,
+      "sha256": "b56f437c86ee5bc54efb83edeb89c289ce1375282579c9f06f2b73e953130550"
+    },
+    {
+      "path": "deepworks/.opencode/skills/labpulse-review/scripts/extract_frames.py",
+      "bytes": 5035,
+      "sha256": "dbc4e3d9ce5c14321b9ec176fc10cb648958478c956647e96e129e5066b2f131"
+    },
+    {
+      "path": "deepworks/.opencode/skills/labpulse-review/scripts/validate_findings.py",
+      "bytes": 15004,
+      "sha256": "44398dcc6b93270407011373feb315dc42693a1bd727ce896d61e421c4d6a58e"
+    },
+    {
+      "path": "deepworks/AGENTS.md",
+      "bytes": 605,
+      "sha256": "6a635efb0e4e338a19710e3dc10740f69c150bd7ae1c65b185502d7d22e816f9"
+    },
+    {
+      "path": "deepworks/Check-Environment.bat",
+      "bytes": 186,
+      "sha256": "d9acfa74d6c9cd98a6223a6bb431354f786d7c5a7883786fef9f2e8849a49466"
+    },
+    {
+      "path": "deepworks/LabPulse/.opencode/skills/labpulse-review/SKILL.md",
+      "bytes": 18223,
+      "sha256": "4b7e62076f1c6001253cd9917b7a6c54babe7cf582b04ab5b54d2d56def74947"
+    },
+    {
+      "path": "deepworks/LabPulse/.opencode/skills/labpulse-review/scripts/eeg_probe.py",
+      "bytes": 16896,
+      "sha256": "b56f437c86ee5bc54efb83edeb89c289ce1375282579c9f06f2b73e953130550"
+    },
+    {
+      "path": "deepworks/LabPulse/.opencode/skills/labpulse-review/scripts/extract_frames.py",
+      "bytes": 5035,
+      "sha256": "dbc4e3d9ce5c14321b9ec176fc10cb648958478c956647e96e129e5066b2f131"
+    },
+    {
+      "path": "deepworks/LabPulse/.opencode/skills/labpulse-review/scripts/validate_findings.py",
+      "bytes": 15004,
+      "sha256": "44398dcc6b93270407011373feb315dc42693a1bd727ce896d61e421c4d6a58e"
+    },
+    {
+      "path": "deepworks/LabPulse/DESIGN.md",
+      "bytes": 14008,
+      "sha256": "0bd75fd00c3111b79b07c576ca0582552d39e2df8baba4dc5b26305c3acd7f82"
+    },
+    {
+      "path": "deepworks/LabPulse/README.md",
+      "bytes": 11524,
+      "sha256": "ee3a3677a75e1f2b147fba138891e59649b302c7a0b7593d868adb65dc490541"
+    },
+    {
+      "path": "deepworks/LabPulse/analysis/errp_candidates.py",
+      "bytes": 31141,
+      "sha256": "2519a980242f9a594c5720b1282783a5426ce584ea5ac58887d1b9ff71545c76"
+    },
+    {
+      "path": "deepworks/LabPulse/analysis/errp_dataset.py",
+      "bytes": 7505,
+      "sha256": "7da428b560e25c58495f38e6ad572fb30958f5b479acbff7a003060cb0bfce39"
+    },
+    {
+      "path": "deepworks/LabPulse/analysis/errp_detector.py",
+      "bytes": 3465,
+      "sha256": "08352679a161846c5a198d70d60d3b42e9af077ccd5de9133940fbe1f026c6b1"
+    },
+    {
+      "path": "deepworks/LabPulse/analysis/errp_io.py",
+      "bytes": 12829,
+      "sha256": "94a41a86a9717e2f2fc7f966a0151258bb0dee4f1e1adf4a0052e12550aa658b"
+    },
+    {
+      "path": "deepworks/LabPulse/analysis/errp_synthetic.py",
+      "bytes": 3503,
+      "sha256": "40cec803604774ba5027f051e6ade12d62369582b4cdf5a21494d2339e7242cf"
+    },
+    {
+      "path": "deepworks/LabPulse/analysis/errp_to_findings.py",
+      "bytes": 9351,
+      "sha256": "f9b8061bc7ef6413aac5c414efb4b1cb6c9f0c03a152e03e5c1dcf950b9eb883"
+    },
+    {
+      "path": "deepworks/LabPulse/analysis/make_demo_session.py",
+      "bytes": 5786,
+      "sha256": "a38f7de8ec880feea6e6245159d67cddd5e6d1af6c408916db2ed7c1e5660f20"
+    },
+    {
+      "path": "deepworks/LabPulse/analysis/train_demo_model.py",
+      "bytes": 3146,
+      "sha256": "c5c430d701da57e4bd572ab4fb5c394fa99bb86a0c0cbca1a5f0667ef6b3e8e8"
+    },
+    {
+      "path": "deepworks/LabPulse/analysis/train_personal_model.py",
+      "bytes": 5431,
+      "sha256": "c3e003220cf2474fc6bc904e712d47631df6ebc36a36f6f734e8ace99c39bba4"
+    },
+    {
+      "path": "deepworks/LabPulse/app/app.js",
+      "bytes": 119279,
+      "sha256": "7a1c03013cf755ffc435adf9404eda7d70f172f6ca509c08b22cb02a88afc7ed"
+    },
+    {
+      "path": "deepworks/LabPulse/app/avatar-lion-front.webp",
+      "bytes": 28552,
+      "sha256": "13a9b9c5093495596b5753315a579c8f5f6ed5979d36d38242496f88b2eef0c0"
+    },
+    {
+      "path": "deepworks/LabPulse/app/avatar-llama-front.webp",
+      "bytes": 21042,
+      "sha256": "e07a5b0c0229706b00a1339e1a25a0eebdde35bf6e5c3dd9700cca0702a3116a"
+    },
+    {
+      "path": "deepworks/LabPulse/app/avatar-rabbit-front.webp",
+      "bytes": 21984,
+      "sha256": "6d874bc7aaffd640ff1b78cf8b2c05f14fb579d61a2019ccf5e6c6a35475dda8"
+    },
+    {
+      "path": "deepworks/LabPulse/app/eeg.js",
+      "bytes": 34393,
+      "sha256": "f980a0c47a273c839461eaae4341da7d5796a9d68da82f0493a3663568ee7142"
+    },
+    {
+      "path": "deepworks/LabPulse/app/fold-text.css",
+      "bytes": 2681,
+      "sha256": "14deef39b43919f19dcb4570ef80be53223248a34a4969ac3110a685bc48d394"
+    },
+    {
+      "path": "deepworks/LabPulse/app/fold-text.js",
+      "bytes": 18364,
+      "sha256": "159935b28182e54387ba6277c86f14ab935937bdcaac88eab14c0f0695c5857a"
+    },
+    {
+      "path": "deepworks/LabPulse/app/fuzzy-text.js",
+      "bytes": 4856,
+      "sha256": "30c8a0be5b573d4a42e756ea61a3620d48be65347a04aa14ccf26a1cd2e6fca1"
+    },
+    {
+      "path": "deepworks/LabPulse/app/glass-surface.js",
+      "bytes": 9543,
+      "sha256": "899cf6b9dea621d76d7ff8a563fbfc8e1ad37d977ab18f4ee6e2d9999fb1339e"
+    },
+    {
+      "path": "deepworks/LabPulse/app/home-lion-eeg.webp",
+      "bytes": 326860,
+      "sha256": "ab4ef099facbce1621da66aa1b3a82c3aaa183e4cbfe87d8e561feb5f2eb6e71"
+    },
+    {
+      "path": "deepworks/LabPulse/app/home-lion-fabric-eeg.webp",
+      "bytes": 345400,
+      "sha256": "2fcfd303b26ea49bd47d098e7bcee4b1a4025a20b2e69069db8eec6e2f162cb8"
+    },
+    {
+      "path": "deepworks/LabPulse/app/home-lion.webp",
+      "bytes": 397808,
+      "sha256": "b53f905646efda970a6973d6a6a96c2f89a115e6ec620b541bfe27cfa2990383"
+    },
+    {
+      "path": "deepworks/LabPulse/app/home-llama-eeg.webp",
+      "bytes": 238066,
+      "sha256": "690368a79a459090c616b0f131b8db3b1e7af4a10a2d376136dd138a28bd083e"
+    },
+    {
+      "path": "deepworks/LabPulse/app/home-llama-fabric-eeg.webp",
+      "bytes": 241780,
+      "sha256": "175864b8485846c6f26408d54a6aa6b98954ffbd71e542cd31481dea6f329b92"
+    },
+    {
+      "path": "deepworks/LabPulse/app/home-llama.webp",
+      "bytes": 303520,
+      "sha256": "19ceb1c6ada4672eaa4ac559c9c3e77f085b279cc5f8a75cc421383e69718a94"
+    },
+    {
+      "path": "deepworks/LabPulse/app/home-portrait.webp",
+      "bytes": 216926,
+      "sha256": "5c5cf287a4c23e05ffb3d5833641aa16c807186cfc02ada857bd7d3b320723d2"
+    },
+    {
+      "path": "deepworks/LabPulse/app/home-rabbit-eeg.webp",
+      "bytes": 207174,
+      "sha256": "0359cfdfd231fa95297c19e1a476d65a56b1199c016daff797c773e6be92a568"
+    },
+    {
+      "path": "deepworks/LabPulse/app/home-rabbit-fabric-eeg.webp",
+      "bytes": 218948,
+      "sha256": "e6ffd2b81296055445379bd752b0a6110b258ccd52b8889cb8bb8fd1d9ca181e"
+    },
+    {
+      "path": "deepworks/LabPulse/app/home-rabbit.webp",
+      "bytes": 237840,
+      "sha256": "2e64dcf3ffee84a39aa4a263f83e88fff83d88420740999736cfccc64e251215"
+    },
+    {
+      "path": "deepworks/LabPulse/app/index.html",
+      "bytes": 31661,
+      "sha256": "43534eb276f7c6a40dc1785dbf76e86064e92b760900a1acc86f72088ffc0afd"
+    },
+    {
+      "path": "deepworks/LabPulse/app/labpulse-icon.png",
+      "bytes": 90016,
+      "sha256": "77c19de61d5d9ae0875faa3f5f76b2f28c67d8519d822347a8e9a48da0ed211e"
+    },
+    {
+      "path": "deepworks/LabPulse/app/lanyard.js",
+      "bytes": 48440,
+      "sha256": "2036796fb865b95cd7dc943ead6715de4f10d95a33ce3ebaa2f6666236a23eee"
+    },
+    {
+      "path": "deepworks/LabPulse/app/metallic-paint.js",
+      "bytes": 30030,
+      "sha256": "ae1422899d9fe7380ed8e48fd1b54a49fde22c9a35e164093a21debb9588663b"
+    },
+    {
+      "path": "deepworks/LabPulse/app/particles.js",
+      "bytes": 3982,
+      "sha256": "0dcef2e8965b55bf80dd4b0c82114ee9371852f088382b3e278163136b413ab5"
+    },
+    {
+      "path": "deepworks/LabPulse/app/review-library.js",
+      "bytes": 9219,
+      "sha256": "09d9eee86fa3b85e6e6ccb5d522942f35ea78eb2c965d565fe113c505a76392e"
+    },
+    {
+      "path": "deepworks/LabPulse/app/side-rays.js",
+      "bytes": 12827,
+      "sha256": "c1ef94e7d00f35155d36f50976077ad5c1f210b4e0770ae456d2c82857c38c64"
+    },
+    {
+      "path": "deepworks/LabPulse/app/styles.css",
+      "bytes": 22748,
+      "sha256": "c53178dddbacdf6a189f8c5ca05a6d600c74da89b4831c8a32a8bdb986198dfb"
+    },
+    {
+      "path": "deepworks/LabPulse/app/swipe-row.js",
+      "bytes": 9775,
+      "sha256": "6180398987ed34a16e2c911e6b9d37d0164bbf0330b3544d8ca56fc631fe3f63"
+    },
+    {
+      "path": "deepworks/LabPulse/app/tech-text.js",
+      "bytes": 37564,
+      "sha256": "06ca85d1d23feb029c526fcf97b07bdd30e424980c7c2930acb6f644e8241ba0"
+    },
+    {
+      "path": "deepworks/LabPulse/app/vendor/three.core.js",
+      "bytes": 752926,
+      "sha256": "ad0eb850a183c828dfb01f45b63920fca0e1b56a0fe9c4f7f6532019f9c48987"
+    },
+    {
+      "path": "deepworks/LabPulse/app/vendor/three.module.js",
+      "bytes": 573935,
+      "sha256": "c4c0f7bb4cd7c18b1bb04f1c606bbcc58da6430eb7b09b3eb5f2877b87dc115a"
+    },
+    {
+      "path": "deepworks/LabPulse/app/workspace-dock.css",
+      "bytes": 57217,
+      "sha256": "3caf722de63d38c8f02957761ac568ca3065b8013e5b5cf8411788a4107f8335"
+    },
+    {
+      "path": "deepworks/LabPulse/incoming/.gitkeep",
+      "bytes": 1,
+      "sha256": "01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b"
+    },
+    {
+      "path": "deepworks/LabPulse/media/.gitkeep",
+      "bytes": 1,
+      "sha256": "01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b"
+    },
+    {
+      "path": "deepworks/LabPulse/models/README.md",
+      "bytes": 1289,
+      "sha256": "20f1c8e8da6bbba92397d9c717d9a20a9227a4d60e19bbc62b7c4263d45902d5"
+    },
+    {
+      "path": "deepworks/LabPulse/reviews/.gitkeep",
+      "bytes": 1,
+      "sha256": "01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b"
+    },
+    {
+      "path": "deepworks/LabPulse/server.js",
+      "bytes": 20471,
+      "sha256": "15f89d427b9cc1e61266e824b0143a74cc734bfab8bf80b12fa4b32fbaab321b"
+    },
+    {
+      "path": "deepworks/LabPulse/templates/protocol-template.md",
+      "bytes": 2125,
+      "sha256": "4061da36d1b23984051ffb41d79acdfba0c9a4d4f0e275c919d6b8e10d44277c"
+    },
+    {
+      "path": "deepworks/README-FIRST.md",
+      "bytes": 7697,
+      "sha256": "8dff6350dd8bd56cb767a62fd78208446181986e8456f5adf011dd63117f2a2b"
+    },
+    {
+      "path": "deepworks/Start-LabPulse.bat",
+      "bytes": 191,
+      "sha256": "f850752b4c56a950bd881fb72d4720d10a2e15d4ea29eb4df2b3837a988a65c3"
+    },
+    {
+      "path": "deepworks/configuration/README.md",
+      "bytes": 387,
+      "sha256": "d9295d54806fe40652dd209ab8f9b325459b88b92be9a56f26efa220e0fcdaa2"
+    },
+    {
+      "path": "deepworks/scripts/check-env.ps1",
+      "bytes": 5799,
+      "sha256": "3b0b791cefc4dcb4ba249281c4a28d2430cefb0524edc40e1fae3ff393a84ef1"
+    },
+    {
+      "path": "deepworks/scripts/start-labpulse.ps1",
+      "bytes": 3445,
+      "sha256": "1ef20f5b544614c06ce570e080ca3dccb906f0379a1f9b4efb8343521316c260"
+    },
+    {
+      "path": "docs/deepworks/LabPulse-使用说明.md",
+      "bytes": 6731,
+      "sha256": "03f29abc5599186f02cf8709bf41974836d6bf8bb202badcf82aeb451e8c6389"
+    },
+    {
+      "path": "docs/experiments/2026-11-13/11月13日实际执行记录_实验规程_v2.0.md",
+      "bytes": 6358,
+      "sha256": "0f4ed1b29b1d9f2e347d2f6e79da73272490bc14ad53b007145da562054f445c"
+    },
+    {
+      "path": "docs/experiments/2026-11-13/11月13日实际执行记录_记录表_v2.0.xlsx",
+      "bytes": 9871,
+      "sha256": "8f8d05c04da8ec7f1b4a9a552350d63081e800e415f64625c758d05180e0f4a3"
+    },
+    {
+      "path": "docs/experiments/2026-11-13/实验规程_单次复盘演示.md",
+      "bytes": 10321,
+      "sha256": "bea1843b4978ffc712dfc3b6b5df63bc6753f99a61f9b7bc949c8eec840de750"
+    },
+    {
+      "path": "docs/experiments/2026-11-13/记录表_单次复盘演示.xlsx",
+      "bytes": 7617,
+      "sha256": "c8a5193c21384a16ac86ee0d303c71089d4b3a9ca6a5394188a9ca7b03ff4172"
+    },
+    {
+      "path": "docs/iterations/2026-12-01.md",
+      "bytes": 3464,
+      "sha256": "5bd7c8073eef83d02231461b2eea61037abc296c7073af777399d9cdff3f97fb"
+    },
+    {
+      "path": "docs/iterations/LabPulse-首版计划.md",
+      "bytes": 5190,
+      "sha256": "1bcfcba1733e903a08084d88047026403c51a0f0cdcd565ce8f4d867c66f263a"
+    },
+    {
+      "path": "docs/iterations/library-swipe-test-2026-12-01.png",
+      "bytes": 248760,
+      "sha256": "dd6678635ad646cfc065c0b50641bd991cbd9ef8b735ffb0b68b68f9a25c12d1"
+    },
+    {
+      "path": "docs/iterations/verification-2026-12-01.json",
+      "bytes": 1600,
+      "sha256": "88a8ea254ce855736797c302bca472cd05dedee3e666f0d9da0680cef62b9150"
+    },
+    {
+      "path": "examples/README.md",
+      "bytes": 370,
+      "sha256": "f9827362ad63aee48663b68089917975bc2c924e44e39e6a36dfd522693c0b07"
+    },
+    {
+      "path": "examples/labpulse-personal-model.html",
+      "bytes": 10978,
+      "sha256": "43c58df1e06842f124de5525d1ae543ebb4c2b6368f6f80dbe2abe75f64881dc"
+    },
+    {
+      "path": "examples/labpulse-target-generator.html",
+      "bytes": 14835,
+      "sha256": "43d4e2863ffab973ad5626da140bf0000c3a808ecb076a99208985f22eafd64f"
+    },
+    {
+      "path": "tests/README-deepworks.md",
+      "bytes": 806,
+      "sha256": "33021c4a71ed479802e16fb3aee361a99b072683f6b14fdb4ec4b405f9da8080"
+    },
+    {
+      "path": "tests/check_deepworks_library.cjs",
+      "bytes": 6542,
+      "sha256": "8cd0ce98e95bcc0b437a320e999f052c96c73d3f569939590ed4f5d51de1018b"
+    }
+  ]
+}
