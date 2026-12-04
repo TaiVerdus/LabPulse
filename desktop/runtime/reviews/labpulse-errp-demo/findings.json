@@ -1,0 +1,150 @@
+{
+  "schema_version": "labpulse.findings/v1",
+  "session_id": "labpulse-errp-demo",
+  "created_at": "2026-11-23T18:40:00+08:00",
+  "protocol": {
+    "title": "ErrP 入口演示（合成数据）",
+    "source": "程序生成的合成脑电与反馈事件；仅为验证网页分析与跳转链路",
+    "steps": [
+      {
+        "id": "S1",
+        "title": "记录反馈事件",
+        "requirement": "每次被试看到结果/收到反馈时打一个标记。",
+        "acceptance": "标记同时写入脑电与视频时间轴。"
+      },
+      {
+        "id": "S2",
+        "title": "回看候选窗口",
+        "requirement": "对疑似 ErrP 的时刻回看录像前后几秒。",
+        "acceptance": "候选可定位到录像并人工核验。"
+      }
+    ]
+  },
+  "video": {
+    "file": "media/labpulse-demo.mp4",
+    "duration_s": 20,
+    "fps": 24,
+    "note": "随包模拟录像，合成脑电为 0–20 秒，用于验证跳转。"
+  },
+  "eeg": {
+    "status": "ok",
+    "reason": null,
+    "file": "media/errp-demo/demo_errp_eeg.csv",
+    "format": "csv",
+    "sfreq_hz": 1000,
+    "channels": [
+      "EXG0",
+      "EXG1",
+      "EXG2",
+      "EXG3",
+      "EXG4",
+      "EXG5",
+      "EXG6",
+      "EXG7",
+      "EXG8",
+      "EXG9",
+      "EXG10",
+      "EXG11",
+      "EXG12",
+      "EXG13",
+      "EXG14",
+      "EXG15"
+    ],
+    "offset_s": 0.0,
+    "alignment": {
+      "method": "event_marker",
+      "note": "演示数据：反馈标记同时写入脑电与录像时间轴，两处锚点按构造一致（offset = 0 s）。"
+    },
+    "markers": [
+      {
+        "label": "锚点 A",
+        "video_time_s": 4.0,
+        "eeg_time_s": 4.0
+      },
+      {
+        "label": "锚点 B",
+        "video_time_s": 16.0,
+        "eeg_time_s": 16.0
+      }
+    ],
+    "feedback_markers": [
+      {
+        "label": "反馈 1",
+        "video_time_s": 4.0,
+        "eeg_time_s": 4.0
+      },
+      {
+        "label": "反馈 2",
+        "video_time_s": 8.0,
+        "eeg_time_s": 8.0
+      },
+      {
+        "label": "反馈 3（正常）",
+        "video_time_s": 12.0,
+        "eeg_time_s": 12.0
+      },
+      {
+        "label": "反馈 4",
+        "video_time_s": 16.0,
+        "eeg_time_s": 16.0
+      }
+    ]
+  },
+  "findings": [
+    {
+      "id": "E1",
+      "t_start_s": 1.0,
+      "t_end_s": 5.5,
+      "protocol_step": "EEG",
+      "step_title": "反馈相关脑电",
+      "title": "疑似察觉异常：看到结果后脑电异常（P=0.97，待核验）",
+      "visual_evidence": "本条只有脑电线索，画面未判定：反馈标记「反馈 1」在脑电 00:04.0，模型 P(ErrP)=0.968，高于全段 97.9% 的时间点，窗口 3.8～4.6 s。",
+      "error_analysis": "来源 feedback_marker；对齐 event_marker（已验证）；模型 synthetic_demo；模型分数仅表示「像 ErrP」，不代表操作一定有误。",
+      "evidence_status": "insufficient",
+      "review_advice": "回看录像 00:01.0–00:05.5：确认 00:04.0 前后被试是否察觉到结果异常并做出纠正；画面无异常则记为脑电误报。",
+      "confidence": "medium",
+      "source": "eeg",
+      "eeg_time_s": 4.0,
+      "errp_score": 0.9681,
+      "errp_label": "反馈 1",
+      "errp_alignment": "verified",
+      "errp_time_precision_s": null
+    },
+    {
+      "id": "F1",
+      "t_start_s": 4.0,
+      "t_end_s": 7.0,
+      "protocol_step": "S2",
+      "step_title": "回看候选窗口",
+      "title": "演示疑点：用于验证跳转与卡片",
+      "visual_evidence": "合成演示数据，不对应真实画面操作；本条只验证界面跳转与卡片渲染。",
+      "evidence_status": "insufficient",
+      "review_advice": "从 00:01 起回看，确认跳转位置与「察觉前 3 秒」提示是否一致。",
+      "confidence": "low"
+    },
+    {
+      "id": "E2",
+      "t_start_s": 13.0,
+      "t_end_s": 17.5,
+      "protocol_step": "EEG",
+      "step_title": "反馈相关脑电",
+      "title": "疑似察觉异常：看到结果后脑电异常（P=0.99，待核验）",
+      "visual_evidence": "本条只有脑电线索，画面未判定：反馈标记「反馈 4」在脑电 00:16.0，模型 P(ErrP)=0.993，高于全段 99.0% 的时间点，窗口 15.8～16.6 s。",
+      "error_analysis": "来源 feedback_marker；对齐 event_marker（已验证）；模型 synthetic_demo；模型分数仅表示「像 ErrP」，不代表操作一定有误。",
+      "evidence_status": "insufficient",
+      "review_advice": "回看录像 00:13.0–00:17.5：确认 00:16.0 前后被试是否察觉到结果异常并做出纠正；画面无异常则记为脑电误报。",
+      "confidence": "medium",
+      "source": "eeg",
+      "eeg_time_s": 16.0,
+      "errp_score": 0.9926,
+      "errp_label": "反馈 4",
+      "errp_alignment": "verified",
+      "errp_time_precision_s": null
+    }
+  ],
+  "limitations": [
+    "脑电与反馈事件均为程序生成（seed=20261123），不代表任何真实被试。",
+    "演示模型 model_scope=synthetic_demo，只验证链路，不能用于真实结论。",
+    "录像与合成脑电的对应关系是构造出来的，不是现场同步结果。"
+  ]
+}

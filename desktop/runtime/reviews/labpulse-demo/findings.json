@@ -1,0 +1,63 @@
+{
+  "schema_version": "labpulse.findings/v1",
+  "session_id": "labpulse-demo",
+  "created_at": "2026-11-19T00:00:00+08:00",
+  "protocol": {
+    "title": "示例 · 编号牌归位检查",
+    "version": "1.0",
+    "source": "LabPulse 随包附带的模拟规程",
+    "steps": [
+      {
+        "id": "S1",
+        "title": "按字母归位",
+        "requirement": "将 B 牌从待放区移到 B 槽。",
+        "acceptance": "B 牌停在标有 B 的槽位。"
+      },
+      {
+        "id": "S2",
+        "title": "复核完整编号",
+        "requirement": "归位后检查编号牌，将完整编号露在镜头中。",
+        "acceptance": "现场核验片段中可读到完整编号。"
+      }
+    ]
+  },
+  "video": {
+    "file": "media/labpulse-demo.mp4",
+    "duration_s": 20,
+    "fps": 24,
+    "note": "动画模拟录像，供练习回看和人工核验。"
+  },
+  "eeg": {
+    "status": "missing",
+    "reason": "此模拟示例未包含脑电。"
+  },
+  "findings": [
+    {
+      "id": "F1",
+      "t_start_s": 4.0,
+      "t_end_s": 8.5,
+      "protocol_step": "S1",
+      "step_title": "按字母归位",
+      "title": "B 牌放入 A 槽",
+      "visual_evidence": "牌面字母 B 清晰可见，移动后停在标有 A 的槽位，B 槽仍空着。",
+      "evidence_status": "clear",
+      "review_advice": "播放到编号牌停下，核对牌面字母与槽位标识。",
+      "confidence": "high"
+    },
+    {
+      "id": "F2",
+      "t_start_s": 12.0,
+      "t_end_s": 19.0,
+      "protocol_step": "S2",
+      "step_title": "复核完整编号",
+      "title": "检查时牌面编号被遮挡",
+      "visual_evidence": "检查片段中，挡板覆盖完整编号所在区域，只露出牌面字母 B。",
+      "evidence_status": "insufficient",
+      "review_advice": "回看片段确认遮挡范围，再判断这段画面能否支持编号核验。",
+      "confidence": "high"
+    }
+  ],
+  "limitations": [
+    "用于熟悉界面与核验流程的模拟数据。没有采集实验录像或脑电。"
+  ]
+}
